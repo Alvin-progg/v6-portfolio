@@ -9,6 +9,7 @@ const geistSans = Geist({
 });
 
 import localFont from "next/font/local";
+import CloudyBackground from "./components/CloudyBackground";
 const satoshi = localFont({
   variable: "--font-satoshi",
   src: [
@@ -26,7 +27,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${geistSans.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        <CloudyBackground />
+        {children}
+      </body>
     </html>
   );
 }

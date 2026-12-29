@@ -9,8 +9,9 @@ const BALL_RADIUS = 9;
 const START = { x: 38, y: HEIGHT - 28 };
 const RIM = { x: 195, y: 44, halfWidth: 15 };
 const GRAVITY = 0.42;
-const PULL_POWER = 0.16;
+const PULL_POWER = 0.86;
 const MAX_PULL = 65;
+const MIN_PULL = 12;
 
 type Phase = "idle" | "dragging" | "flight";
 
@@ -75,6 +76,17 @@ export default function ShootaroundGame() {
       }, 700);
     }
 
+    function cancelDrag(s: GameState) {
+      s.x = START.x;
+      s.y = START.y;
+      s.dragX = START.x;
+      s.dragY = START.y;
+      s.vx = 0;
+      s.vy = 0;
+      s.phase = "idle";
+      setStatus("ready");
+    }
+
     function onPointerDown(e: PointerEvent) {
       const s = stateRef.current;
       if (s.phase !== "idle") return;
@@ -83,6 +95,8 @@ export default function ShootaroundGame() {
       const dist = Math.hypot(p.x - s.x, p.y - s.y);
       if (dist > BALL_RADIUS + 14) return;
       e.preventDefault();
+      s.dragX = START.x;
+      s.dragY = START.y;
       s.phase = "dragging";
       canvas!.setPointerCapture(e.pointerId);
       setStatus("drag");
@@ -107,8 +121,12 @@ export default function ShootaroundGame() {
     function onPointerUp() {
       const s = stateRef.current;
       if (s.phase !== "dragging") return;
-      const pullX = START.x - s.dragX;
-      const pullY = START.y - s.dragY;
+      const pullX = s.dragX - START.x;
+      const pullY = s.dragY - START.y;
+      if (Math.hypot(pullX, pullY) < MIN_PULL) {
+        cancelDrag(s);
+        return;
+      }
       s.vx = pullX * PULL_POWER;
       s.vy = pullY * PULL_POWER;
       s.phase = "flight";
@@ -117,10 +135,16 @@ export default function ShootaroundGame() {
       setStatus("in the air");
     }
 
+    function onPointerCancel() {
+      const s = stateRef.current;
+      if (s.phase !== "dragging") return;
+      cancelDrag(s);
+    }
+
     canvas.addEventListener("pointerdown", onPointerDown);
     canvas.addEventListener("pointermove", onPointerMove);
     canvas.addEventListener("pointerup", onPointerUp);
-    canvas.addEventListener("pointercancel", onPointerUp);
+    canvas.addEventListener("pointercancel", onPointerCancel);
 
     function drawDotGrid() {
       ctx!.fillStyle = "rgba(244, 242, 237, 0.08)";
@@ -203,14 +227,19 @@ export default function ShootaroundGame() {
       ctx!.fill();
 
       if (s.phase === "dragging") {
-        ctx!.strokeStyle = "rgba(244, 242, 237, 0.35)";
-        ctx!.lineWidth = 1.5;
-        ctx!.setLineDash([3, 3]);
-        ctx!.beginPath();
-        ctx!.moveTo(s.x, s.y);
-        ctx!.lineTo(START.x, START.y);
-        ctx!.stroke();
-        ctx!.setLineDash([]);
+        const len = Math.hypot(s.x - START.x, s.y - START.y);
+        if (len > 0) {
+          const nx = (s.x - START.x) / len;
+          const ny = (s.y - START.y) / len;
+          ctx!.strokeStyle = "rgba(244, 242, 237, 0.35)";
+          ctx!.lineWidth = 1.5;
+          ctx!.setLineDash([3, 3]);
+          ctx!.beginPath();
+          ctx!.moveTo(s.x, s.y);
+          ctx!.lineTo(s.x + nx * 30, s.y + ny * 30);
+          ctx!.stroke();
+          ctx!.setLineDash([]);
+        }
       }
 
       raf = requestAnimationFrame(tick);
@@ -224,7 +253,7 @@ export default function ShootaroundGame() {
       canvas.removeEventListener("pointerdown", onPointerDown);
       canvas.removeEventListener("pointermove", onPointerMove);
       canvas.removeEventListener("pointerup", onPointerUp);
-      canvas.removeEventListener("pointercancel", onPointerUp);
+      canvas.removeEventListener("pointercancel", onPointerCancel);
     };
   }, [registerCleanShot]);
 
@@ -232,7 +261,7 @@ export default function ShootaroundGame() {
     <div>
       <div className="mb-1 flex items-baseline justify-between text-xs text-dim">
         <span>{status}</span>
-        <span>drag / release</span>
+        <span>drag toward hoop, release</span>
       </div>
       <canvas
         ref={canvasRef}

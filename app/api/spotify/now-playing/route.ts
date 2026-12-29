@@ -1,76 +1,85 @@
-import { NextResponse } from "next/server";
-
 export const dynamic = "force-dynamic";
 
-type NowPlaying =
-  | { playing: false }
-  | {
-      playing: true;
-      title: string;
-      artist: string;
-      albumArt: string | null;
-      url: string;
-    };
+const TOKEN_URL = "https://accounts.spotify.com/api/token";
+const NOW_PLAYING_URL =
+  "https://api.spotify.com/v1/me/player/currently-playing?additional_types=track,episode";
 
-async function getAccessToken(): Promise<string | null> {
-  const clientId = process.env.SPOTIFY_CLIENT_ID;
-  const clientSecret = process.env.SPOTIFY_CLIENT_SECRET;
-  const refreshToken = process.env.SPOTIFY_REFRESH_TOKEN;
-
-  if (!clientId || !clientSecret || !refreshToken) return null;
-
-  const basic = Buffer.from(`${clientId}:${clientSecret}`).toString("base64");
-
-  const res = await fetch("https://accounts.spotify.com/api/token", {
-    method: "POST",
-    headers: {
-      Authorization: `Basic ${basic}`,
-      "Content-Type": "application/x-www-form-urlencoded",
-    },
-    body: new URLSearchParams({
-      grant_type: "refresh_token",
-      refresh_token: refreshToken,
-    }),
-  });
-
-  if (!res.ok) return null;
-
-  const data = await res.json();
-  return typeof data.access_token === "string" ? data.access_token : null;
+// Returns playing: false, and shows the reason only during local development
+function notPlaying(debug: Record<string, unknown>) {
+  if (process.env.NODE_ENV === "development") {
+    console.log("[spotify]", debug);
+    return Response.json({ playing: false, debug });
+  }
+  return Response.json({ playing: false });
 }
 
 export async function GET() {
+  const {
+    SPOTIFY_CLIENT_ID: id,
+    SPOTIFY_CLIENT_SECRET: secret,
+    SPOTIFY_REFRESH_TOKEN: refresh,
+  } = process.env;
+
+  if (!id || !secret || !refresh) {
+    return notPlaying({ step: "env", id: !!id, secret: !!secret, refresh: !!refresh });
+  }
+
   try {
-    const accessToken = await getAccessToken();
-    if (!accessToken) {
-      return NextResponse.json<NowPlaying>({ playing: false });
+    const tokenRes = await fetch(TOKEN_URL, {
+      method: "POST",
+      headers: {
+        Authorization: "Basic " + Buffer.from(`${id}:${secret}`).toString("base64"),
+        "Content-Type": "application/x-www-form-urlencoded",
+      },
+      body: new URLSearchParams({
+        grant_type: "refresh_token",
+        refresh_token: refresh,
+      }),
+      cache: "no-store",
+    });
+    const token = await tokenRes.json();
+
+    if (!tokenRes.ok) {
+      return notPlaying({ step: "token", status: tokenRes.status, error: token });
     }
 
-    const res = await fetch(
-      "https://api.spotify.com/v1/me/player/currently-playing",
-      { headers: { Authorization: `Bearer ${accessToken}` } },
-    );
+    const res = await fetch(NOW_PLAYING_URL, {
+      headers: { Authorization: `Bearer ${token.access_token}` },
+      cache: "no-store",
+    });
 
-    if (res.status === 204 || !res.ok) {
-      return NextResponse.json<NowPlaying>({ playing: false });
+    if (res.status !== 200) {
+      return notPlaying({
+        step: "player",
+        status: res.status,
+        body: await res.text(),
+        scope: token.scope,
+      });
     }
 
     const data = await res.json();
-    const item = data?.item;
-    if (!item) {
-      return NextResponse.json<NowPlaying>({ playing: false });
+    const item = data.item;
+
+    if (!data.is_playing || !item) {
+      return notPlaying({
+        step: "data",
+        isPlaying: data.is_playing,
+        type: data.currently_playing_type,
+      });
     }
 
-    return NextResponse.json<NowPlaying>({
+    return Response.json({
       playing: true,
-      title: item.name ?? "",
-      artist: Array.isArray(item.artists)
-        ? item.artists.map((a: { name: string }) => a.name).join(", ")
-        : "",
-      albumArt: item.album?.images?.[0]?.url ?? null,
+      title: item.name,
+      // tracks have artists, podcast episodes have a show
+      artist:
+        item.artists?.map((a: { name: string }) => a.name).join(", ") ??
+        item.show?.name ??
+        "",
+      albumArt: item.album?.images?.[0]?.url ?? item.images?.[0]?.url ?? null,
       url: item.external_urls?.spotify ?? "",
     });
-  } catch {
-    return NextResponse.json<NowPlaying>({ playing: false });
+  } catch (error) {
+    return notPlaying({ step: "exception", message: String(error) });
   }
 }

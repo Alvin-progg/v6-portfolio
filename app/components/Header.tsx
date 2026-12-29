@@ -1,16 +1,10 @@
-import Image from "next/image";
+import AsciiAvatar from "./AsciiAvatar";
 
 export default function Header() {
   return (
     <header className="flex items-center justify-between">
       <div className="flex items-center gap-3">
-        <Image
-          src="/pfp.jpg"
-          alt="Alvin Aloya"
-          width={50}
-          height={50}
-          className="rounded-full object-cover"
-        />
+        <AsciiAvatar />
         <div>
           <h1 className="text-[1.18rem] font-semibold leading-tight text-fg">
             Alvin Aloya
@@ -20,9 +14,23 @@ export default function Header() {
       </div>
       <a
         href="#"
-        className="text-[0.9rem] text-dim transition-colors hover:text-muted"
+        className="group inline-flex items-center gap-1 text-[0.9rem] text-dim transition-colors hover:text-muted"
       >
-        resume 
+        resume
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.75"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+          className="h-[1em] w-[1em] transition-transform duration-200 group-hover:-translate-y-[2px] group-hover:translate-x-[2px] motion-reduce:transform-none motion-reduce:transition-none"
+        >
+          <polyline points="2 17 8.5 10.5 13.5 15.5 22 7" />
+          <polyline points="16 7 22 7 22 13" />
+        </svg>
       </a>
     </header>
   );
