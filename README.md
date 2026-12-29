@@ -1,36 +1,95 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# v6-portfolio
 
-## Getting Started
+Personal portfolio of Alvin Aloya — a single-column, warm-dark site built with Next.js 16 (App Router), React 19 and Tailwind CSS v4.
 
-First, run the development server:
+## Features
+
+- **Home (`/`)** — Header, Intro, latest 3 blog posts, Projects, Experience, Testimonials, Hackathons, Misc, and Contact (email with copy button + social links), all in one 512px centered column.
+- **Blog (`/blog`, `/blog/[slug]`)** — index and statically generated post pages driven by JSON.
+- **FloatingDock** — fixed bottom nav plus an animated light/dark theme toggle (persisted in `localStorage`).
+- **Playground panel** — fixed panel on wide screens (`xl`) showing Spotify now-playing, GitHub contributions, a Shootaround mini-game, and a Gacha widget.
+- **Extras** — ASCII avatar, animated cloudy background, reduced-motion support.
+
+## Tech stack
+
+- Next.js 16.3.2 (App Router)
+- React 19.2.8
+- Tailwind CSS v4 (CSS-only config via `@tailwindcss/postcss`; tokens in `app/globals.css` `@theme`)
+- TypeScript
+- Self-hosted Satoshi font (`app/fonts/`, loaded with `next/font/local`)
+
+## Getting started
 
 ```bash
+npm install
+cp .env.example .env.local
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Script | Purpose |
+| --- | --- |
+| `npm run dev` | Start dev server on port 3000 |
+| `npm run build` | Production build |
+| `npm start` | Serve the production build |
+| `npm run lint` | Run ESLint |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+No test runner is configured.
 
-## Learn More
+## Environment variables
 
-To learn more about Next.js, take a look at the following resources:
+All optional — widgets degrade when unset.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+| Variable | Used by | Effect when unset |
+| --- | --- | --- |
+| `SPOTIFY_CLIENT_ID` | `app/api/spotify/now-playing/route.ts` | Returns `{ playing: false }` |
+| `SPOTIFY_CLIENT_SECRET` | same | same |
+| `SPOTIFY_REFRESH_TOKEN` | same | same |
+| `GITHUB_TOKEN` | `app/components/playground/GithubWidget.tsx` | Contributions widget hidden |
+| `GITHUB_USERNAME` | same | same |
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+`node spot.mjs` exchanges a fresh Spotify authorization code for a refresh token (reads `.env.local`).
 
-## Deploy on Vercel
+## Project structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+app/
+  page.tsx                  home page — composes all sections
+  layout.tsx                root layout, fonts, metadata, background
+  globals.css               design tokens + base styles + light theme
+  api/spotify/now-playing/  Spotify now-playing route handler
+  blog/                     blog index and [slug] post pages
+  components/               layout primitives + Header/Intro + FloatingDock
+    sections/               content sections (Blog, Projects, Experience, ...)
+    playground/             Spotify, GitHub, Shootaround, Gacha widgets
+  data/                     JSON content files
+  fonts/                    Satoshi .woff2 files
+public/                     images (pfp, background, blog placeholder)
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Path alias `@/*` maps to the repo root, not `app/` (e.g. `@/app/components/Column`).
+
+## Editing content
+
+- All section copy lives in `app/data/*.json` (`blog`, `projects`, `experience`, `testimonials`, `hackathons`, `misc`, `contact`).
+- Full blog posts live in `app/data/blog-post.json`.
+- Colors and fonts are defined in `app/globals.css` (`@theme` block). Never use pure `#000`/`#FFF`; emphasis comes from promoting `muted` text to `fg`.
+
+## Deployment
+
+Deploy on [Vercel](https://vercel.com). Set the environment variables above in the project settings if you want the Spotify and GitHub widgets live.
+
+## Checklist
+
+- [x] Foundation: design tokens, Satoshi, layout shell
+- [x] Layout primitives (`Column`, `SectionBlock`, `ListItem`)
+- [x] Content sections driven by JSON
+- [x] Blog index + post pages
+- [x] FloatingDock + theme toggle
+- [x] Playground widgets, Spotify API route, GitHub widget
+- [ ] Replace placeholder project/misc `href: "#"` links with real URLs
+- [ ] Review testimonial and hackathon content (appears to be placeholder)
+- [ ] Add real blog cover images (`/images/blog/*` referenced in `blog-post.json`, but not present in `public/`)
+- [ ] Refresh stale docs (`CLAUDE.md`, `app/fonts/README.md`)
+- [ ] Add tests and CI
