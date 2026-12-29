@@ -67,7 +67,7 @@ export default function AsciiAvatar() {
         alt="Alvin Aloya"
         width={50}
         height={50}
-        className="object-cover"
+        className="object-cover hover:color-gray-400/10 group-hover:grayscale "
       />
       <canvas
         ref={canvasRef}
