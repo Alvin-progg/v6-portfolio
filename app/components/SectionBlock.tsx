@@ -23,11 +23,12 @@ export default function SectionBlock({
   return (
     <section className="mt-16">
       <div className="flex items-baseline justify-between">
-        <div className="flex items-baseline gap-2">
+        <div className="flex items-center gap-4">
           {backHref && (
             <Link
               href={backHref}
-              className="text-sm text-dim transition-colors hover:text-fg"
+              aria-label="Back"
+              className="-ml-1.5 flex h-8 w-8 items-center justify-center rounded-full text-lg leading-none text-dim transition-colors hover:bg-fg/10 hover:text-fg"
             >
               ←
             </Link>
