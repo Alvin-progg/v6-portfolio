@@ -8,6 +8,8 @@ const CFG = {
   sparks: 18,
   texture: 1,     // 0 = flat, 2 = heavy texture
 };
+// Runs while the page parses, before the rest of <body>, so light mode never flashes dark.
+const BOOT = `(function(){var light;try{var s=localStorage.getItem("theme");light=s==="light"||(s!=="dark"&&matchMedia("(prefers-color-scheme: light)").matches)}catch(e){light=matchMedia("(prefers-color-scheme: light)").matches}if(light&&!document.getElementById("theme-light")){var m=document.createElement("meta");m.id="theme-light";document.head.appendChild(m)}})();`;
 const THEMES = {
   dark: {
     sky: "#121212", cloud: [0, 0, 0], dot: [46, 46, 46],
@@ -29,14 +31,9 @@ export default function CloudyBackground() {
     const ctx = canvas.getContext("2d");
     let W, H, layers, sparks, grain, C;
 
-    // Follows <html class="dark|light"> or data-theme, else the system setting
-    const root = document.documentElement;
-    const systemDark = matchMedia("(prefers-color-scheme: dark)");
+    // Light mode is marked by a <meta id="theme-light"> added by BOOT or the toggle.
     function isDark() {
-      const mode = root.dataset.theme;
-      if (mode === "dark" || root.classList.contains("dark")) return true;
-      if (mode === "light" || root.classList.contains("light")) return false;
-      return systemDark.matches;
+      return !document.getElementById("theme-light");
     }
 
     const rand = (a, b) => a + Math.random() * (b - a);
@@ -144,29 +141,31 @@ export default function CloudyBackground() {
     let timer;
     const onResize = () => { clearTimeout(timer); timer = setTimeout(setup, 150); };
     addEventListener("resize", onResize);
-    const watcher = new MutationObserver(setup);
-    watcher.observe(root, { attributes: true, attributeFilter: ["class", "data-theme"] });
-    systemDark.addEventListener("change", setup);
+    // Draw synchronously so the View Transition snapshot captures the new palette.
+    const onTheme = () => { setup(); draw(0); };
+    addEventListener("themechange", onTheme);
     setup();
     frame = requestAnimationFrame(loop);
 
     return () => {
       cancelAnimationFrame(frame);
-      watcher.disconnect();
-      systemDark.removeEventListener("change", setup);
+      removeEventListener("themechange", onTheme);
       clearTimeout(timer);
       removeEventListener("resize", onResize);
     };
   }, []);
 
   return (
-    <canvas
-      ref={ref}
-      aria-hidden="true"
-      style={{
-        position: "fixed", left: 0, top: 0, width: "100%", height: "100%",
-        zIndex: -1, pointerEvents: "none", imageRendering: "pixelated",
-      }}
-    />
+    <>
+      <script dangerouslySetInnerHTML={{ __html: BOOT }} />
+      <canvas
+        ref={ref}
+        aria-hidden="true"
+        style={{
+          position: "fixed", left: 0, top: 0, width: "100%", height: "100%",
+          zIndex: -1, pointerEvents: "none", imageRendering: "pixelated",
+        }}
+      />
+    </>
   );
 }

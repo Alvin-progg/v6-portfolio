@@ -13,10 +13,24 @@
 
 /* Raw vars for non-utility use (matches token names in DESIGN.md). */
 :root {
+  color-scheme: dark;
   --bg: #0f1011;
   --text: #f4f2ed;
   --text-muted: #aaa7a1;
   --text-dim: #716f6a;
+}
+
+/* Light theme: enabled when the boot script adds #theme-light to <head>. */
+:root:has(#theme-light) {
+  color-scheme: light;
+  --color-bg: #cfe6fb;
+  --color-fg: #16283a;
+  --color-muted: #344c63;
+  --color-dim: #51687d;
+  --bg: #cfe6fb;
+  --text: #16283a;
+  --text-muted: #344c63;
+  --text-dim: #51687d;
 }
 
 body {
