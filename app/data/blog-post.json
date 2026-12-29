@@ -1,0 +1,537 @@
+
+[
+  {
+    "slug": "from-code-to-cloud",
+    "title": "The Shift From Software Development to Cloud Engineering",
+    "subtitle": "Building an application is one thing. Understanding how it runs, scales, communicates, and survives in production is another.",
+    "author": "Alvin Aloya",
+    "publishedAt": "2026-12-29",
+    "readTime": "6 min read",
+    "coverImage": "/images/blog/from-code-to-cloud.png",
+    "tags": ["Cloud Engineering", "Software Engineering", "DevOps", "AWS"],
+    "content": [
+      {
+        "type": "heading",
+        "text": "The Beginning"
+      },
+      {
+        "type": "paragraph",
+        "text": "My journey into software development started with building things. Writing code, designing interfaces, connecting databases, implementing authentication, and making applications work. Like most developers, I initially focused on the application itself. If the feature worked and the interface looked right, I considered the job done."
+      },
+      {
+        "type": "paragraph",
+        "text": "But eventually, I started asking different questions. What happens after deployment? Where does the application actually run? How does it communicate with other services? What happens when the server goes down? How do we manage secrets, monitor application health, and ensure everything remains available?"
+      },
+      {
+        "type": "paragraph",
+        "text": "These questions gradually shifted my attention beyond application development. I became increasingly interested in cloud engineering and infrastructure."
+      },
+      {
+        "type": "heading",
+        "text": "Code Is Only Part of the System"
+      },
+      {
+        "type": "paragraph",
+        "text": "Writing an application is only one part of delivering software. A typical application involves multiple interconnected layers, each responsible for a different part of the system."
+      },
+      {
+        "type": "list",
+        "style": "unordered",
+        "items": [
+          "Application Layer: Frontend, backend, APIs, and business logic.",
+          "Data Layer: Databases, caching, storage, and data management.",
+          "Infrastructure Layer: Compute resources, networking, servers, and cloud services.",
+          "Delivery Layer: CI/CD pipelines, automated testing, deployment, and version control.",
+          "Observability Layer: Logs, metrics, monitoring, and alerting."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "A perfectly written application can still experience downtime because of a misconfigured server, an exhausted database connection pool, an expired certificate, or an incorrectly configured network. That realization changed how I look at software engineering."
+      },
+      {
+        "type": "heading",
+        "text": "Getting Into the Cloud"
+      },
+      {
+        "type": "paragraph",
+        "text": "AWS became one of the technologies I wanted to understand more deeply. Initially, I approached it as a collection of services to learn: EC2, S3, IAM, VPC, RDS, and others. But the more I explored, the more I realized that understanding individual services isn't enough. The interesting part is understanding how they work together."
+      },
+      {
+        "type": "paragraph",
+        "text": "Deploying a web application using EC2 involves more than launching an instance. You need to consider IAM permissions, security groups, networking, operating system configuration, application processes, reverse proxies, domain configuration, and HTTPS."
+      },
+      {
+        "type": "paragraph",
+        "text": "It's an entirely different perspective compared to simply running an application locally. I no longer see deployment as the final step of development. I see it as another engineering responsibility."
+      },
+      {
+        "type": "heading",
+        "text": "Why I'm Exploring DevOps"
+      },
+      {
+        "type": "paragraph",
+        "text": "Cloud engineering naturally led me toward DevOps. I'm particularly interested in how teams automate repetitive processes, reduce deployment risks, manage infrastructure consistently, and improve system reliability."
+      },
+      {
+        "type": "list",
+        "style": "unordered",
+        "items": [
+          "Docker: Makes application environments more consistent.",
+          "Kubernetes: Helps orchestrate containerized workloads.",
+          "Terraform: Allows infrastructure to be defined and managed through code.",
+          "CI/CD: Automates testing and software delivery."
+        ]
+      },
+      {
+        "type": "paragraph",
+        "text": "I don't want to approach these technologies simply by memorizing commands. I want to understand the problems they solve and how they fit into real engineering workflows."
+      },
+      {
+        "type": "heading",
+        "text": "Still a Software Engineer"
+      },
+      {
+        "type": "paragraph",
+        "text": "I don't see cloud engineering as leaving software development behind. Understanding how applications are structured, how APIs communicate, how databases behave, and how developers work gives me a better perspective when designing infrastructure."
+      },
+      {
+        "type": "paragraph",
+        "text": "At the same time, understanding infrastructure makes me a better application developer. I can make more informed decisions about architecture, performance, security, deployment, and maintainability."
+      },
+      {
+        "type": "heading",
+        "text": "What's Next?"
+      },
+      {
+        "type": "paragraph",
+        "text": "I'm still learning, experimenting, and building. There are plenty of things I haven't explored deeply yet, particularly infrastructure automation, container orchestration, distributed systems, and production monitoring."
+      },
+      {
+        "type": "paragraph",
+        "text": "I want to spend more time building projects that go beyond simply making an application work. Projects that involve deploying, securing, monitoring, automating, and maintaining actual systems."
+      },
+      {
+        "type": "paragraph",
+        "text": "Because ultimately, I don't just want to know how to build software. I want to understand how to run it. And I think that's where my journey into cloud engineering begins."
+      }
+    ]
+  },
+  {
+    "slug": "infrastructure-as-software",
+    "title": "Infrastructure Is Also Software",
+    "subtitle": "Servers and infrastructure deserve the same discipline, testing, and maintainability as application code.",
+    "author": "Alvin Aloya",
+    "publishedAt": "2026-12-29",
+    "readTime": "5 min read",
+    "coverImage": "/images/blog/infrastructure-as-software.png",
+    "tags": ["DevOps", "Terraform", "Infrastructure", "Cloud Engineering"],
+    "content": [
+      {
+        "type": "heading",
+        "text": "Beyond Application Code"
+      },
+      {
+        "type": "paragraph",
+        "text": "For a long time, I associated software engineering primarily with writing application code. Building features, connecting APIs, managing databases, and making sure everything worked as expected."
+      },
+      {
+        "type": "paragraph",
+        "text": "But as I started exploring cloud infrastructure, I realized that the environment running an application deserves just as much engineering attention as the application itself."
+      },
+      {
+        "type": "paragraph",
+        "text": "Servers, networks, permissions, storage, and deployment configurations are not simply operational details. They are components of the system that directly influence reliability, security, and maintainability."
+      },
+      {
+        "type": "heading",
+        "text": "The Problem With Manual Configuration"
+      },
+      {
+        "type": "paragraph",
+        "text": "Imagine setting up multiple servers manually. You install dependencies, configure environment variables, modify firewall rules, create users, and adjust services until everything works."
+      },
+      {
+        "type": "paragraph",
+        "text": "It works, but there is a problem. What happens when you need to reproduce the environment? What if another engineer needs to understand how everything was configured? What if a server needs to be replaced?"
+      },
+      {
+        "type": "paragraph",
+        "text": "Manual configurations create opportunities for inconsistency. Small differences between environments can eventually become difficult problems to troubleshoot."
+      },
+      {
+        "type": "heading",
+        "text": "Infrastructure as Code"
+      },
+      {
+        "type": "paragraph",
+        "text": "This is where Infrastructure as Code becomes interesting. Instead of manually configuring infrastructure through a console, configurations can be described using code and version-controlled alongside application development."
+      },
+      {
+        "type": "paragraph",
+        "text": "Tools like Terraform allow engineers to define cloud resources declaratively. Instead of remembering every configuration step, you describe the infrastructure you want and let the tool manage the changes."
+      },
+      {
+        "type": "list",
+        "style": "unordered",
+        "items": [
+          "Reproducibility: Infrastructure can be recreated consistently.",
+          "Version Control: Changes can be tracked and reviewed.",
+          "Collaboration: Teams can work with shared infrastructure definitions.",
+          "Automation: Provisioning becomes part of an automated workflow.",
+          "Visibility: Infrastructure changes become easier to inspect."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Treat Infrastructure Like Application Code"
+      },
+      {
+        "type": "paragraph",
+        "text": "If we expect application code to be tested, reviewed, and maintained, infrastructure should follow similar principles. A change to a network configuration or access policy can have consequences just as serious as a change to application logic."
+      },
+      {
+        "type": "paragraph",
+        "text": "That means using version control, reviewing plans before applying changes, separating environments, managing secrets properly, and avoiding unnecessary permissions."
+      },
+      {
+        "type": "heading",
+        "text": "It's More Than Terraform"
+      },
+      {
+        "type": "paragraph",
+        "text": "Infrastructure as Code is only one part of the bigger picture. Configuration management, containerization, orchestration, observability, and automated delivery all contribute to managing infrastructure effectively."
+      },
+      {
+        "type": "paragraph",
+        "text": "The tools may change, but the underlying principles remain similar: consistency, automation, repeatability, and reliability."
+      },
+      {
+        "type": "heading",
+        "text": "Where I Want to Take This"
+      },
+      {
+        "type": "paragraph",
+        "text": "I want to become more comfortable managing infrastructure through code rather than relying entirely on manual console operations. Building reusable Terraform configurations, automating deployments, and understanding how cloud resources interact are areas I want to explore further."
+      },
+      {
+        "type": "paragraph",
+        "text": "Infrastructure is not separate from software engineering. It is another part of building and maintaining reliable software systems."
+      }
+    ]
+  },
+  {
+    "slug": "ai-assisted-engineering",
+    "title": "AI Changed How I Write Code, Not How I Think",
+    "subtitle": "AI can generate implementations quickly, but architecture, engineering judgment, and responsibility still belong to the engineer.",
+    "author": "Alvin Aloya ",
+    "publishedAt": "2026-12-29",
+    "readTime": "6 min read",
+    "coverImage": "/images/blog/ai-assisted-engineering.png",
+    "tags": ["AI", "Software Engineering", "Developer Productivity"],
+    "content": [
+      {
+        "type": "heading",
+        "text": "A Different Way of Developing"
+      },
+      {
+        "type": "paragraph",
+        "text": "AI has significantly changed how I approach software development. Tasks that previously required writing everything manually can now be accelerated through AI coding assistants."
+      },
+      {
+        "type": "paragraph",
+        "text": "Generating components, writing tests, exploring unfamiliar libraries, and debugging errors have become more accessible. However, faster implementation does not automatically mean better engineering."
+      },
+      {
+        "type": "heading",
+        "text": "The Importance of Being the Architect"
+      },
+      {
+        "type": "paragraph",
+        "text": "I've started treating AI as an implementation partner rather than something responsible for every engineering decision. I still want to understand the architecture, define requirements, establish constraints, and decide how different components should interact."
+      },
+      {
+        "type": "paragraph",
+        "text": "Before asking AI to implement a feature, I prefer having a clear specification. What should the feature do? What are the expected behaviors? What happens when something fails? How should it be tested?"
+      },
+      {
+        "type": "list",
+        "style": "unordered",
+        "items": [
+          "Specifications: Define the intended behavior and requirements.",
+          "Architecture: Establish boundaries, dependencies, and technical decisions.",
+          "Implementation: Let AI assist with coding within defined constraints.",
+          "Testing: Validate the implementation against expected behavior.",
+          "Review: Inspect security, maintainability, and architectural consistency."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Speed Without Understanding Is Dangerous"
+      },
+      {
+        "type": "paragraph",
+        "text": "AI-generated code can look convincing while containing incorrect assumptions, insecure patterns, unnecessary abstractions, or subtle bugs."
+      },
+      {
+        "type": "paragraph",
+        "text": "The danger is not necessarily that AI writes bad code. The bigger problem is accepting code that we cannot properly explain, validate, or maintain."
+      },
+      {
+        "type": "paragraph",
+        "text": "This is especially important when dealing with authentication, database permissions, infrastructure configurations, and external integrations. These decisions deserve careful human review."
+      },
+      {
+        "type": "heading",
+        "text": "My Workflow"
+      },
+      {
+        "type": "paragraph",
+        "text": "I've been experimenting with a more structured AI-assisted development workflow. Instead of starting with a prompt and immediately generating code, I organize work around specifications, implementation tasks, and tests."
+      },
+      {
+        "type": "list",
+        "style": "unordered",
+        "items": [
+          "Define the feature and its acceptance criteria.",
+          "Document important architectural decisions.",
+          "Break the implementation into manageable tasks.",
+          "Generate and review the implementation.",
+          "Run tests and validate the expected behavior.",
+          "Review the final changes before merging."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "The Engineer Still Matters"
+      },
+      {
+        "type": "paragraph",
+        "text": "I don't think AI makes engineering judgment less important. If anything, it makes it more important. When implementation becomes faster, the ability to identify the right problem, choose the right solution, and recognize incorrect output becomes increasingly valuable."
+      },
+      {
+        "type": "paragraph",
+        "text": "The goal isn't to write the least amount of code possible. It's to build software that works, remains understandable, and can be maintained by the people responsible for it."
+      },
+      {
+        "type": "heading",
+        "text": "Where This Is Going"
+      },
+      {
+        "type": "paragraph",
+        "text": "I'm interested in continuing to explore how AI can improve engineering workflows without compromising code quality, security, or technical understanding."
+      },
+      {
+        "type": "paragraph",
+        "text": "AI can help me move faster, but I still want to be the person who understands why something is being built, how it should work, and whether the final implementation is actually good."
+      }
+    ]
+  },
+  {
+    "slug": "lessons-after-deployment",
+    "title": "The Things You Learn After Your First Deployment",
+    "subtitle": "Getting an application running locally is easy compared to keeping it alive in production.",
+    "author": "Alvin Aloya",
+    "publishedAt": "2026-12-29",
+    "readTime": "5 min read",
+    "coverImage": "/images/blog/lessons-after-deployment.png",
+    "tags": ["Linux", "AWS", "Deployment", "Cloud Engineering"],
+    "content": [
+      {
+        "type": "heading",
+        "text": "It Works on My Machine"
+      },
+      {
+        "type": "paragraph",
+        "text": "One of the most familiar phrases in software development is 'It works on my machine.' Locally, everything seems straightforward. Start the development server, connect the database, open the browser, and test the application."
+      },
+      {
+        "type": "paragraph",
+        "text": "But deploying that same application to a remote server introduces an entirely different set of responsibilities."
+      },
+      {
+        "type": "heading",
+        "text": "The Server Is Its Own Environment"
+      },
+      {
+        "type": "paragraph",
+        "text": "Running an application on a cloud server means working with an operating system, installed packages, permissions, environment variables, network configurations, and background processes."
+      },
+      {
+        "type": "paragraph",
+        "text": "Something as simple as a missing environment variable or an incorrect file permission can prevent an application from starting."
+      },
+      {
+        "type": "paragraph",
+        "text": "This is where Linux fundamentals become especially valuable. Understanding processes, system services, file permissions, logs, and networking makes troubleshooting much easier."
+      },
+      {
+        "type": "heading",
+        "text": "Networking Matters More Than You Think"
+      },
+      {
+        "type": "paragraph",
+        "text": "An application can be running perfectly while remaining inaccessible to users. The problem might not be the application at all. It could be a firewall rule, security group, reverse proxy, DNS configuration, or an incorrectly exposed port."
+      },
+      {
+        "type": "list",
+        "style": "unordered",
+        "items": [
+          "DNS: Resolves a domain name to the appropriate destination.",
+          "Security Groups: Control permitted inbound and outbound traffic in AWS.",
+          "Nginx: Can act as a reverse proxy in front of an application server.",
+          "HTTPS: Protects communication through TLS encryption.",
+          "Ports: Determine how services communicate over a network."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Deployment Is Not the Finish Line"
+      },
+      {
+        "type": "paragraph",
+        "text": "Once an application is accessible, there are still things to consider. What happens if the process crashes? How do you identify errors? Are logs being collected? Is the server running out of disk space? How do you deploy updates without introducing unnecessary downtime?"
+      },
+      {
+        "type": "paragraph",
+        "text": "These questions introduce the operational side of software engineering."
+      },
+      {
+        "type": "heading",
+        "text": "Observability and Reliability"
+      },
+      {
+        "type": "paragraph",
+        "text": "Monitoring and logging help engineers understand what is happening inside a running system. Instead of waiting for users to report problems, we can collect useful signals and investigate issues more systematically."
+      },
+      {
+        "type": "paragraph",
+        "text": "I want to explore this area more deeply, particularly application metrics, infrastructure monitoring, log aggregation, and alerting."
+      },
+      {
+        "type": "heading",
+        "text": "What I Took Away"
+      },
+      {
+        "type": "paragraph",
+        "text": "My biggest takeaway is that deploying an application changes the way you think about it. You stop looking exclusively at features and start considering availability, security, performance, and maintenance."
+      },
+      {
+        "type": "paragraph",
+        "text": "Building something that works is important. Building something that continues to work when you're not watching it is another level of engineering."
+      }
+    ]
+  },
+  {
+    "slug": "learning-devops",
+    "title": "Learning DevOps Is More Than Learning Tools",
+    "subtitle": "Docker, Kubernetes, Terraform, and CI/CD are useful technologies, but understanding the problems they solve matters more than memorizing their commands.",
+    "author": "Alvin Aloya  ",
+    "publishedAt": "2026-12-29",
+    "readTime": "6 min read",
+    "coverImage": "/images/blog/learning-devops.png",
+    "tags": ["DevOps", "Docker", "Kubernetes", "CI/CD", "Terraform"],
+    "content": [
+      {
+        "type": "heading",
+        "text": "The Tool-Collecting Trap"
+      },
+      {
+        "type": "paragraph",
+        "text": "When getting started with DevOps, it's easy to become overwhelmed by the number of technologies involved. Docker, Kubernetes, Terraform, Ansible, Jenkins, GitHub Actions, Prometheus, Grafana, and many others."
+      },
+      {
+        "type": "paragraph",
+        "text": "At first, the natural reaction is to learn as many tools as possible. But knowing what a tool does is different from understanding why an engineering team needs it."
+      },
+      {
+        "type": "heading",
+        "text": "Understand the Problems First"
+      },
+      {
+        "type": "paragraph",
+        "text": "DevOps is fundamentally about improving how software is developed, delivered, operated, and maintained. The tools are there to help solve specific problems within that process."
+      },
+      {
+        "type": "list",
+        "style": "unordered",
+        "items": [
+          "Docker: Addresses consistency and portability of application environments.",
+          "Kubernetes: Helps manage and orchestrate containerized workloads.",
+          "Terraform: Makes infrastructure provisioning repeatable and reviewable.",
+          "GitHub Actions: Automates testing, builds, and deployment workflows.",
+          "Prometheus: Collects metrics for monitoring system behavior.",
+          "Grafana: Helps visualize metrics and operational data."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Start With the Fundamentals"
+      },
+      {
+        "type": "paragraph",
+        "text": "Before diving deeply into orchestration or infrastructure automation, I think it's important to establish a strong foundation."
+      },
+      {
+        "type": "list",
+        "style": "unordered",
+        "items": [
+          "Linux: Processes, permissions, services, filesystems, and shell commands.",
+          "Networking: DNS, HTTP, TCP/IP, ports, firewalls, and routing.",
+          "Git: Branching, commits, pull requests, and collaboration.",
+          "Cloud: Compute, storage, networking, IAM, and security.",
+          "Scripting: Automating repetitive tasks using Bash or Python."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Learn Through Projects"
+      },
+      {
+        "type": "paragraph",
+        "text": "I find project-based learning more meaningful because it forces you to connect different concepts. Instead of studying Docker in isolation, you can containerize an actual web application. Instead of memorizing Terraform commands, you can provision a small cloud environment."
+      },
+      {
+        "type": "paragraph",
+        "text": "A practical learning progression could look like this:"
+      },
+      {
+        "type": "list",
+        "style": "ordered",
+        "items": [
+          "Deploy a web application to a Linux server.",
+          "Configure a reverse proxy and HTTPS.",
+          "Containerize the application using Docker.",
+          "Build an automated CI/CD pipeline.",
+          "Provision infrastructure using Terraform.",
+          "Implement monitoring and centralized logging.",
+          "Explore Kubernetes once container fundamentals are comfortable."
+        ]
+      },
+      {
+        "type": "heading",
+        "text": "Automation Should Have a Purpose"
+      },
+      {
+        "type": "paragraph",
+        "text": "Automation is one of the most important aspects of DevOps, but automating a poorly understood process can make problems harder to diagnose. I want to understand each step manually before turning it into an automated workflow."
+      },
+      {
+        "type": "paragraph",
+        "text": "This approach makes it easier to identify what can fail, what needs validation, and how to recover when something goes wrong."
+      },
+      {
+        "type": "heading",
+        "text": "The Bigger Picture"
+      },
+      {
+        "type": "paragraph",
+        "text": "I don't think becoming a DevOps engineer is about mastering every tool in the ecosystem. It's about developing the ability to understand systems, identify bottlenecks, improve workflows, and build reliable delivery processes."
+      },
+      {
+        "type": "paragraph",
+        "text": "Tools will continue to evolve. The engineering principles behind them are what I want to carry forward."
+      }
+    ]
+  }
+]

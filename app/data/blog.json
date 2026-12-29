@@ -1,16 +1,28 @@
+
 [
   {
-    "title": "Debugging Is Reading Comprehension",
-    "summary": "Most bugs I've chased down turned out to be a wrong assumption I made three files upstream, not a broken feature.",
-    "href": "#"
+    "title": "The Shift From Software Development to Cloud Engineering",
+    "summary": "Building an application is one thing. Understanding how it runs, scales, communicates, and survives in production is another. My journey toward thinking beyond the code.",
+    "href": "/blog/from-code-to-cloud"
   },
   {
-    "title": "Small Tools, Kept Sharp",
-    "summary": "A shortlist of the scripts and CLI tricks I reach for weekly, and why I keep rewriting the same three utilities.",
-    "href": "#"
+    "title": "Infrastructure Is Also Software",
+    "summary": "Why I've started looking at servers, configurations, deployment pipelines, and infrastructure with the same engineering mindset I use when writing application code.",
+    "href": "/blog/infrastructure-as-software"
   },
   {
-    "title": "On Shipping Slowly",
-    "summary": "Notes on why I've started favoring fewer, better-tested releases over a constant drip of small ones."
+    "title": "AI Changed How I Write Code, Not How I Think",
+    "summary": "Exploring AI-assisted development, from writing specifications and designing architectures to reviewing generated implementations. Why being an engineer still means owning the decisions.",
+    "href": "/blog/ai-assisted-engineering"
+  },
+  {
+    "title": "The Things You Learn After Your First Deployment",
+    "summary": "Getting an application running locally is easy compared to keeping it alive in production. Some lessons about Linux, servers, networking, and the realities of deployment.",
+    "href": "/blog/lessons-after-deployment"
+  },
+  {
+    "title": "Learning DevOps Is More Than Learning Tools",
+    "summary": "Docker, Kubernetes, Terraform, and CI/CD are useful technologies, but understanding the problems they solve matters more than memorizing their commands.",
+    "href": "/blog/learning-devops"
   }
 ]

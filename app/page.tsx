@@ -27,7 +27,7 @@ export default function Home() {
         <div className="flex flex-col gap-10">
           <Header />
           <Intro />
-          <Blog posts={blog} />
+          <Blog posts={blog} limit={3} />
           <Projects projects={projects} />
           <Experience roles={experience} />
           <Testimonials quotes={testimonials} />
