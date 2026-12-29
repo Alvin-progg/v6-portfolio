@@ -1,25 +1,19 @@
 [
-  {
-    "title": "Software Engineer",
-    "company": "Conexsus",
-    "description": "Building and maintaining internal tooling for a small platform team, with a focus on developer experience.",
-    "dates": "2025 — present"
-  },
-  {
-    "title": "Cloud Engineer",
-    "company": "Conexsus",
-    "description": "Designing, deploying, and managing cloud infrastructure and services. Experienced with cloud environments, server management, networking, deployment, and infrastructure automation, with a focus on building reliable and scalable systems.",
-    "dates": "2022 — 2024"
-  },
-  {
-    "title": "Freelance Developer",
-    "company": "Independent",
-    "description": "Built small websites and internal tools for early-stage startups and local businesses.",
-    "dates": "2023 — Present"
-  },  {
+{
+  "title": "Software Engineer",
+  "company": "Conexus",
+  "description": "Developed full-stack web applications while collaborating with cross-functional teams, gathering client requirements, presenting software solutions, and contributing to hackathons through rapid prototyping and collaborative problem-solving.",
+  "dates": "2025 — present"
+},
+ {
     "title": "BS Information Technology",
     "company": "Batangas State University The National Engineering University",
     "description": "Pursuing a Bachelor of Science in Information Technology with a focus on software development , cloud computing , business analytics.",
+    "dates": "2024 — Present"
+  } , {
+    "title": "Freelance Developer",
+    "company": "Independent",
+    "description": "Built small websites and internal tools for early-stage startups and local businesses.",
     "dates": "2023 — Present"
   }
 ]

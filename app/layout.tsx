@@ -20,7 +20,7 @@ const satoshi = localFont({
 
 export const metadata: Metadata = {
   title: "Alvin Aloya",
-  description: "Personal website of Alvin Aloya",
+  description: "Professional portfolio website of Alvin Aloya",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

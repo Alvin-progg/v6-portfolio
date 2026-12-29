@@ -15,14 +15,14 @@ export default function Header() {
           <h1 className="text-[1.18rem] font-semibold leading-tight text-fg">
             Alvin Aloya
           </h1>
-          <p className="text-[0.9rem] text-dim">Lorem ipsum dolor sit amet</p>
+          <p className="text-[0.9rem] text-dim">Software Engineer</p>
         </div>
       </div>
       <a
         href="#"
         className="text-[0.9rem] text-dim transition-colors hover:text-muted"
       >
-        resume ↗
+        resume 
       </a>
     </header>
   );
