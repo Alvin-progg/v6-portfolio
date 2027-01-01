@@ -2,6 +2,7 @@ import Column from "@/app/components/Column";
 import PlaygroundPanel from "@/app/components/playground/PlaygroundPanel";
 import GithubWidget from "@/app/components/playground/GithubWidget";
 import FloatingDock from "@/app/components/FloatingDock";
+import DevNotice from "@/app/components/DevNotice";
 import Header from "@/app/components/Header";
 import Intro from "@/app/components/Intro";
 import Blog from "@/app/components/sections/Blog";
@@ -37,6 +38,7 @@ export default function Home() {
         </div>
       </Column>
       <FloatingDock />
+      <DevNotice />
     </>
   );
 }

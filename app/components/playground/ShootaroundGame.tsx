@@ -9,7 +9,7 @@ const BALL_RADIUS = 9;
 const START = { x: 38, y: HEIGHT - 28 };
 const RIM = { x: 195, y: 44, halfWidth: 15 };
 const GRAVITY = 0.42;
-const PULL_POWER = 0.86;
+const PULL_POWER = 0.08 ;
 const MAX_PULL = 65;
 const MIN_PULL = 12;
 
