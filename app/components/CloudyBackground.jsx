@@ -6,18 +6,20 @@ const CFG = {
   pixel: 3,       // size of one "pixel" block
   speed: 1,       // 0.5 = slower, 2 = faster
   sparks: 18,
-  texture: 1,     // 0 = flat, 2 = heavy texture
+  tones: 5,       // shading steps per cloud
+  dither: .4,     // 0 = hard bands, 1 = dots everywhere
 };
 // Runs while the page parses, before the rest of <body>, so light mode never flashes dark.
 const BOOT = `(function(){var light;try{var s=localStorage.getItem("theme");light=s==="light"||(s!=="dark"&&matchMedia("(prefers-color-scheme: light)").matches)}catch(e){light=matchMedia("(prefers-color-scheme: light)").matches}if(light&&!document.getElementById("theme-light")){var m=document.createElement("meta");m.id="theme-light";document.head.appendChild(m)}})();`;
 const THEMES = {
+  // clouds: [shade, light] per layer, far to near. Kept low contrast so text stays readable.
   dark: {
-    sky: "#121212", cloud: [0, 0, 0], dot: [46, 46, 46],
-    speckle: [24, 24, 24], grain: "255,255,255", spark: "#f5c542",
+    sky: "#121212", spark: "#f5c542",
+    clouds: [[[19, 19, 20], [25, 25, 27]], [[16, 16, 17], [31, 31, 34]], [[11, 11, 12], [27, 27, 30]]],
   },
   light: {
-    sky: "#cfe6fb", cloud: [255, 255, 255], dot: [163, 201, 236],
-    speckle: [230, 241, 252], grain: "30,80,140", spark: "#f59e0b",
+    sky: "#cfe6fb", spark: "#f59e0b",
+    clouds: [[[211, 232, 252], [226, 240, 253]], [[214, 232, 250], [246, 251, 255]], [[226, 239, 252], [255, 255, 255]]],
   },
 };
 
@@ -29,7 +31,7 @@ export default function CloudyBackground() {
     const BAYER = [0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5].map(v => (v + .5) / 16);
 
     const ctx = canvas.getContext("2d");
-    let W, H, layers, sparks, grain, C;
+    let W, H, layers, sparks, C;
 
     // Light mode is marked by a <meta id="theme-light"> added by BOOT or the toggle.
     function isDark() {
@@ -38,61 +40,45 @@ export default function CloudyBackground() {
 
     const rand = (a, b) => a + Math.random() * (b - a);
 
-    // Static sky texture: film grain plus a dot grid that thickens toward the bottom
-    function makeGrain() {
-      const c = document.createElement("canvas");
-      c.width = W; c.height = H;
-      const g = c.getContext("2d");
-      for (let y = 0; y < H; y++)
-        for (let x = 0; x < W; x++) {
-          const depth = Math.max(0, (y / H - .35) / .65);
-          let a = Math.random() < .12 ? Math.random() * .06 : 0;
-          if (x % 4 === 0 && y % 4 === 0) a = .03 + depth * .16;
-          if (!a) continue;
-          g.fillStyle = `rgba(${C.grain},${Math.min(1, a * CFG.texture)})`;
-          g.fillRect(x, y, 1, 1);
-        }
-      return c;
-    }
-
-  // Build one seamless strip of puffy clouds from overlapping circles
-    function makeLayer(tw, h, circles, speed, y) {
-      const sdf = new Float32Array(tw * h).fill(99);
-      for (const [cx, cy, r] of circles) {
-        const R = r + 12;
-        for (let py = Math.max(0, cy - R | 0); py < Math.min(h, cy + R); py++)
-          for (let px = cx - R | 0; px < cx + R; px++) {
+    // Build one seamless strip of clouds from overlapping circles, lit from the upper left.
+    // "floor" is where the strip turns solid, or where a free-floating cloud is cut flat.
+    function makeLayer(tw, h, circles, [shade, light], speed, y, floor, solid) {
+      const sdf = new Float32Array(tw * h).fill(99), lit = new Float32Array(tw * h);
+      for (const [cx, cy, r] of circles)
+        for (let py = Math.max(0, cy - r | 0); py < Math.min(h, cy + r); py++)
+          for (let px = Math.floor(cx - r); px < cx + r; px++) {
             const i = py * tw + ((px % tw) + tw) % tw;
-            sdf[i] = Math.min(sdf[i], Math.hypot(px - cx, py - cy) - r);
+            const dx = px - cx, dy = py - cy, d = Math.hypot(dx, dy) - r;
+            if (d < sdf[i]) { sdf[i] = d; lit[i] = .5 - (dy * .85 + dx * .35) / r * .6; }
           }
-      }
       const c = document.createElement("canvas");
       c.width = tw; c.height = h;
-      const g = c.getContext("2d"), img = g.createImageData(tw, h);
+      const g = c.getContext("2d"), img = g.createImageData(tw, h), top = CFG.tones - 1;
       for (let py = 0; py < h; py++)
         for (let px = 0; px < tw; px++) {
-          const s = sdf[py * tw + px], t = BAYER[(py % 4) * 4 + px % 4];
-          let col = null;
-          if (s <= 0) {
-          col = (-s < 22 && t < .55 * (1 + s / 22) * CFG.texture) ? C.dot : C.cloud;
-          // faint speckles deep inside the cloud
-          if (col === C.cloud && Math.random() < .05 * CFG.texture) col = C.speckle;
-        }
-          else if (s < 10 && t < .25 * (1 - s / 10)) col = C.dot;
-          if (col) img.data.set([...col, 255], (py * tw + px) * 4);
+          const i = py * tw + px;
+          if (solid ? sdf[i] > 0 && py < floor : sdf[i] > 0 || py > floor) continue;
+          const t = BAYER[(py % 4) * 4 + px % 4];
+          // Fade to the shade tone below the puffs so the strip ends in one flat color.
+          const fade = solid ? Math.min(1, Math.max(0, 1 - (py - floor) / (h - floor) * 1.5)) : 1;
+          const v = Math.min(1, Math.max(0, lit[i] * fade)) * top;
+          const k = Math.min(top, Math.max(0, Math.floor(v + .5 + (t - .5) * CFG.dither))) / top;
+          img.data.set([...shade.map((a, n) => a + (light[n] - a) * k), 255], i * 4);
         }
       g.putImageData(img, 0, 0);
-      return { c, speed, y };
+      return { c, speed, y, fill: solid && `rgb(${shade})` };
     }
 
-    // A row of clouds; "solid" fills everything underneath
-    function row(tw, h, count, size, base, solid) {
+    // A row of clouds: a tall center puff with smaller ones stepping down each side
+    function row(tw, count, size, base) {
       const list = [];
       for (let i = 0; i < count; i++) {
-        const x = (i + rand(.2, .8)) * tw / count, r = rand(size * .7, size * 1.3);
-        const y = base + rand(-r * .5, r * .5);
-        list.push([x, y, r], [x - r, y + r * .4, r * .65], [x + r, y + r * .35, r * .7]);
-        if (solid) for (let yy = y + r; yy < h + r; yy += r) list.push([x, yy, r * 1.6]);
+        const x = (i + rand(.3, .7)) * tw / count, r = size * rand(.75, 1.25);
+        list.push([x, base - r * .5, r]);
+        for (const side of [-1, 1]) {
+          const r1 = r * rand(.6, .8), r2 = r * rand(.4, .55);
+          list.push([x + side * r * .95, base - r1 * .3, r1], [x + side * r * 1.7, base - r2 * .1, r2]);
+        }
       }
       return list;
     }
@@ -102,13 +88,13 @@ export default function CloudyBackground() {
       W = canvas.width = Math.ceil(innerWidth / CFG.pixel);
       H = canvas.height = Math.ceil(innerHeight / CFG.pixel);
       const tw = Math.max(W, 420);
-      const far = makeLayer(tw, 70, row(tw, 70, Math.round(tw / 90), 16, 35, false), 3, H * .63);
-      const h = Math.ceil(H * .4);
-      const mid = makeLayer(tw, h, row(tw, h, Math.round(tw / 110), 30, h * .4, true), 6, H - h);
-      const n = Math.ceil(H * .26);
-      const near = makeLayer(tw, n, row(tw, n, Math.round(tw / 140), 26, n * .55, true), 10, H - n);
+      const [farC, midC, nearC] = C.clouds;
+      const far = makeLayer(tw, 50, row(tw, Math.round(tw / 130), 15, 36), farC, 3, H * .5, 40, false);
+      const h = Math.max(75, Math.ceil(H * .4));
+      const mid = makeLayer(tw, h, row(tw, Math.round(tw / 85), 28, 54), midC, 6, H - h, 54, true);
+      const n = Math.max(55, Math.ceil(H * .24));
+      const near = makeLayer(tw, n, row(tw, Math.round(tw / 70), 22, 43), nearC, 10, H - n, 43, true);
       layers = [far, mid, near];
-    grain = makeGrain();
       sparks = Array.from({ length: CFG.sparks }, () => ({
         x: rand(0, W), y: rand(0, H * .65), v: rand(1, 4), p: rand(0, 6), big: Math.random() < .25 }));
     }
@@ -117,7 +103,6 @@ export default function CloudyBackground() {
       const t = ms / 1000 * CFG.speed;
       ctx.fillStyle = C.sky;
       ctx.fillRect(0, 0, W, H);
-      ctx.drawImage(grain, 0, 0);
       ctx.fillStyle = C.spark;
       for (const s of sparks) {
         ctx.globalAlpha = .35 + .65 * Math.abs(Math.sin(t * 1.2 + s.p));
@@ -130,8 +115,7 @@ export default function CloudyBackground() {
         const off = Math.floor(t * l.speed) % l.c.width;
         const y = Math.round(l.y + Math.sin(t * .4 + l.speed) * 2);
         for (let x = -off; x < W; x += l.c.width) ctx.drawImage(l.c, x, y);
-        ctx.fillStyle = `rgb(${C.cloud})`;
-        if (l !== layers[0]) ctx.fillRect(0, y + l.c.height, W, 4);
+        if (l.fill) { ctx.fillStyle = l.fill; ctx.fillRect(0, y + l.c.height, W, 4); }
       }
     }
 

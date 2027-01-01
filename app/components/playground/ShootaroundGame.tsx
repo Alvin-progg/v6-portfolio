@@ -55,6 +55,8 @@ export default function ShootaroundGame() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
+    // Live object: style.color follows theme changes.
+    const style = getComputedStyle(canvas);
     let raf = 0;
     let resetTimeout: ReturnType<typeof setTimeout> | null = null;
 
@@ -147,7 +149,7 @@ export default function ShootaroundGame() {
     canvas.addEventListener("pointercancel", onPointerCancel);
 
     function drawDotGrid() {
-      ctx!.fillStyle = "rgba(244, 242, 237, 0.08)";
+      ctx!.globalAlpha = 0.08;
       for (let x = 8; x < WIDTH; x += 14) {
         for (let y = 8; y < HEIGHT; y += 14) {
           ctx!.fillRect(x, y, 1, 1);
@@ -156,7 +158,7 @@ export default function ShootaroundGame() {
     }
 
     function drawHoop() {
-      ctx!.strokeStyle = "rgba(244, 242, 237, 0.6)";
+      ctx!.globalAlpha = style.colorScheme === "light" ? 1 : 0.6;
       ctx!.lineWidth = 2;
       ctx!.beginPath();
       ctx!.moveTo(RIM.x - RIM.halfWidth, RIM.y);
@@ -218,10 +220,12 @@ export default function ShootaroundGame() {
       }
 
       ctx!.clearRect(0, 0, WIDTH, HEIGHT);
+      ctx!.fillStyle = style.color;
+      ctx!.strokeStyle = style.color;
       drawDotGrid();
       drawHoop();
 
-      ctx!.fillStyle = "#F4F2ED";
+      ctx!.globalAlpha = 1;
       ctx!.beginPath();
       ctx!.arc(s.x, s.y, BALL_RADIUS, 0, Math.PI * 2);
       ctx!.fill();
@@ -231,7 +235,7 @@ export default function ShootaroundGame() {
         if (len > 0) {
           const nx = (s.x - START.x) / len;
           const ny = (s.y - START.y) / len;
-          ctx!.strokeStyle = "rgba(244, 242, 237, 0.35)";
+          ctx!.globalAlpha = 0.35;
           ctx!.lineWidth = 1.5;
           ctx!.setLineDash([3, 3]);
           ctx!.beginPath();
@@ -239,6 +243,7 @@ export default function ShootaroundGame() {
           ctx!.lineTo(s.x + nx * 30, s.y + ny * 30);
           ctx!.stroke();
           ctx!.setLineDash([]);
+          ctx!.globalAlpha = 1;
         }
       }
 
@@ -267,7 +272,7 @@ export default function ShootaroundGame() {
         ref={canvasRef}
         width={WIDTH}
         height={HEIGHT}
-        className="touch-none rounded"
+        className="touch-none rounded text-fg"
       />
     </div>
   );

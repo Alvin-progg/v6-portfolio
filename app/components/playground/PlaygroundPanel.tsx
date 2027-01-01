@@ -1,9 +1,15 @@
 "use client";
 
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import SpotifyWidget from "@/app/components/playground/SpotifyWidget";
 import ShootaroundGame from "@/app/components/playground/ShootaroundGame";
 import GachaWidget from "@/app/components/playground/GachaWidget";
+
+// Darker text in light mode. light-dark() keeps the theme curtain's frozen clone on its old colors.
+const PANEL_COLORS = {
+  "--color-fg": "light-dark(#0f1011, var(--text))",
+  "--color-dim": "light-dark(#16283a, var(--text-dim))",
+} as CSSProperties;
 
 function Row({ icon, label, children }: { icon: ReactNode; label: string; children: ReactNode }) {
   return (
@@ -34,7 +40,10 @@ export default function PlaygroundPanel({
   githubWidget: ReactNode;
 }) {
   return (
-    <div className="group fixed left-8 top-1/2 hidden w-72 -translate-y-1/2 xl:block">
+    <div
+      className="group fixed left-8 top-1/2 hidden w-72 -translate-y-1/2 xl:block"
+      style={PANEL_COLORS}
+    >
       <div className="-my-3 py-3">
         <div className="text-xs text-dim transition-colors group-hover:opacity-0">
           playground
@@ -43,11 +52,10 @@ export default function PlaygroundPanel({
 
       <div className="absolute inset-x-0 top-1/2 hidden -translate-y-1/2 group-hover:block">
         <div
-          className="w-72 space-y-3 rounded-lg border border-dim/15 p-4 text-sm"
+          className="w-72 space-y-3 rounded-lg border border-dim/15 bg-bg/90 p-4 text-sm"
           style={{
-            backgroundColor: "rgba(15, 16, 17, 0.9)",
             backgroundImage:
-              "radial-gradient(rgba(244, 242, 237, 0.07) 1px, transparent 1px)",
+              "radial-gradient(color-mix(in srgb, var(--color-fg) 7%, transparent) 1px, transparent 1px)",
             backgroundSize: "10px 10px",
           }}
         >
