@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import HoverPreview from "@/app/components/HoverPreview";
 import SectionBlock from "@/app/components/SectionBlock";
 
 type Post = {
@@ -43,19 +43,7 @@ export default function Blog({
                 </h3>
                 <p className="mt-1 text-muted">{post.summary}</p>
               </div>
-              <div
-                className={`pointer-events-none absolute top-1/2 hidden aspect-video w-56 -translate-y-1/2 overflow-hidden rounded lg:block ${
-                  i % 2 === 0 ? "-right-60" : "-left-60"
-                }`}
-              >
-                <Image
-                  src="/blog/placeholder.png"
-                  alt=""
-                  fill
-                  sizes="224px"
-                  className="scale-95 object-cover opacity-0 blur-[6px] transition-all duration-300 group-hover:scale-100 group-hover:opacity-100 group-hover:blur-[0px] group-focus-visible:scale-100 group-focus-visible:opacity-100 group-focus-visible:blur-[0px]"
-                />
-              </div>
+              <HoverPreview src="/blog/placeholder.png" index={i} />
             </>
           );
 

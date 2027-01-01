@@ -29,7 +29,7 @@ type GameState = {
 };
 
 function freshState(): GameState {
-  return {
+  return {  
     x: START.x,
     y: START.y,
     vx: 0,
