@@ -14,7 +14,8 @@ export default function Experience({ roles }: { roles: Role[] }) {
       {roles.map((role) => (
         <ListItem
           key={`${role.title}-${role.company}`}
-          title={`${role.title} @ ${role.company}`}
+          title={role.title}
+          subtitle={role.company}
           description={role.description}
           meta={role.dates}
         />

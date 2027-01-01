@@ -55,7 +55,7 @@
       },
       {
         "type": "paragraph",
-        "text": "AWS became one of the technologies I wanted to understand more deeply. Initially, I approached it as a collection of services to learn: EC2, S3, IAM, VPC, RDS, and others. But the more I explored, the more I realized that understanding individual services isn't enough. The interesting part is understanding how they work together."
+        "text": "AWS became one of the technologies I wanted to understand more deeply. Initially, I approached it as a collection of services to learn: EC2, S3, IAM, VPC, RDS, and others. But the more I explored, the more I realized that understanding individual services isn’t enough. The interesting part is understanding how they work together."
       },
       {
         "type": "paragraph",
@@ -63,15 +63,15 @@
       },
       {
         "type": "paragraph",
-        "text": "It's an entirely different perspective compared to simply running an application locally. I no longer see deployment as the final step of development. I see it as another engineering responsibility."
+        "text": "It’s an entirely different perspective compared to simply running an application locally. I no longer see deployment as the final step of development. I see it as another engineering responsibility."
       },
       {
         "type": "heading",
-        "text": "Why I'm Exploring DevOps"
+        "text": "Why I’m Exploring DevOps"
       },
       {
         "type": "paragraph",
-        "text": "Cloud engineering naturally led me toward DevOps. I'm particularly interested in how teams automate repetitive processes, reduce deployment risks, manage infrastructure consistently, and improve system reliability."
+        "text": "Cloud engineering naturally led me toward DevOps. I’m particularly interested in how teams automate repetitive processes, reduce deployment risks, manage infrastructure consistently, and improve system reliability."
       },
       {
         "type": "list",
@@ -85,7 +85,7 @@
       },
       {
         "type": "paragraph",
-        "text": "I don't want to approach these technologies simply by memorizing commands. I want to understand the problems they solve and how they fit into real engineering workflows."
+        "text": "I don’t want to approach these technologies simply by memorizing commands. I want to understand the problems they solve and how they fit into real engineering workflows."
       },
       {
         "type": "heading",
@@ -93,7 +93,7 @@
       },
       {
         "type": "paragraph",
-        "text": "I don't see cloud engineering as leaving software development behind. Understanding how applications are structured, how APIs communicate, how databases behave, and how developers work gives me a better perspective when designing infrastructure."
+        "text": "I don’t see cloud engineering as leaving software development behind. Understanding how applications are structured, how APIs communicate, how databases behave, and how developers work gives me a better perspective when designing infrastructure."
       },
       {
         "type": "paragraph",
@@ -101,11 +101,11 @@
       },
       {
         "type": "heading",
-        "text": "What's Next?"
+        "text": "What’s Next?"
       },
       {
         "type": "paragraph",
-        "text": "I'm still learning, experimenting, and building. There are plenty of things I haven't explored deeply yet, particularly infrastructure automation, container orchestration, distributed systems, and production monitoring."
+        "text": "I’m still learning, experimenting, and building. There are plenty of things I haven’t explored deeply yet, particularly infrastructure automation, container orchestration, distributed systems, and production monitoring."
       },
       {
         "type": "paragraph",
@@ -113,7 +113,7 @@
       },
       {
         "type": "paragraph",
-        "text": "Because ultimately, I don't just want to know how to build software. I want to understand how to run it. And I think that's where my journey into cloud engineering begins."
+        "text": "Because ultimately, I don’t just want to know how to build software. I want to understand how to run it. And I think that’s where my journey into cloud engineering begins."
       }
     ]
   },
@@ -196,7 +196,7 @@
       },
       {
         "type": "heading",
-        "text": "It's More Than Terraform"
+        "text": "It’s More Than Terraform"
       },
       {
         "type": "paragraph",
@@ -248,7 +248,7 @@
       },
       {
         "type": "paragraph",
-        "text": "I've started treating AI as an implementation partner rather than something responsible for every engineering decision. I still want to understand the architecture, define requirements, establish constraints, and decide how different components should interact."
+        "text": "I’ve started treating AI as an implementation partner rather than something responsible for every engineering decision. I still want to understand the architecture, define requirements, establish constraints, and decide how different components should interact."
       },
       {
         "type": "paragraph",
@@ -287,7 +287,7 @@
       },
       {
         "type": "paragraph",
-        "text": "I've been experimenting with a more structured AI-assisted development workflow. Instead of starting with a prompt and immediately generating code, I organize work around specifications, implementation tasks, and tests."
+        "text": "I’ve been experimenting with a more structured AI-assisted development workflow. Instead of starting with a prompt and immediately generating code, I organize work around specifications, implementation tasks, and tests."
       },
       {
         "type": "list",
@@ -307,11 +307,11 @@
       },
       {
         "type": "paragraph",
-        "text": "I don't think AI makes engineering judgment less important. If anything, it makes it more important. When implementation becomes faster, the ability to identify the right problem, choose the right solution, and recognize incorrect output becomes increasingly valuable."
+        "text": "I don’t think AI makes engineering judgment less important. If anything, it makes it more important. When implementation becomes faster, the ability to identify the right problem, choose the right solution, and recognize incorrect output becomes increasingly valuable."
       },
       {
         "type": "paragraph",
-        "text": "The goal isn't to write the least amount of code possible. It's to build software that works, remains understandable, and can be maintained by the people responsible for it."
+        "text": "The goal isn’t to write the least amount of code possible. It’s to build software that works, remains understandable, and can be maintained by the people responsible for it."
       },
       {
         "type": "heading",
@@ -319,7 +319,7 @@
       },
       {
         "type": "paragraph",
-        "text": "I'm interested in continuing to explore how AI can improve engineering workflows without compromising code quality, security, or technical understanding."
+        "text": "I’m interested in continuing to explore how AI can improve engineering workflows without compromising code quality, security, or technical understanding."
       },
       {
         "type": "paragraph",
@@ -418,7 +418,7 @@
       },
       {
         "type": "paragraph",
-        "text": "Building something that works is important. Building something that continues to work when you're not watching it is another level of engineering."
+        "text": "Building something that works is important. Building something that continues to work when you’re not watching it is another level of engineering."
       }
     ]
   },
@@ -438,7 +438,7 @@
       },
       {
         "type": "paragraph",
-        "text": "When getting started with DevOps, it's easy to become overwhelmed by the number of technologies involved. Docker, Kubernetes, Terraform, Ansible, Jenkins, GitHub Actions, Prometheus, Grafana, and many others."
+        "text": "When getting started with DevOps, it’s easy to become overwhelmed by the number of technologies involved. Docker, Kubernetes, Terraform, Ansible, Jenkins, GitHub Actions, Prometheus, Grafana, and many others."
       },
       {
         "type": "paragraph",
@@ -470,7 +470,7 @@
       },
       {
         "type": "paragraph",
-        "text": "Before diving deeply into orchestration or infrastructure automation, I think it's important to establish a strong foundation."
+        "text": "Before diving deeply into orchestration or infrastructure automation, I think it’s important to establish a strong foundation."
       },
       {
         "type": "list",
@@ -526,7 +526,7 @@
       },
       {
         "type": "paragraph",
-        "text": "I don't think becoming a DevOps engineer is about mastering every tool in the ecosystem. It's about developing the ability to understand systems, identify bottlenecks, improve workflows, and build reliable delivery processes."
+        "text": "I don’t think becoming a DevOps engineer is about mastering every tool in the ecosystem. It’s about developing the ability to understand systems, identify bottlenecks, improve workflows, and build reliable delivery processes."
       },
       {
         "type": "paragraph",

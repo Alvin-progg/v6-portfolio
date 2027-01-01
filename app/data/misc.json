@@ -1,16 +1,8 @@
 [
   {
-    "title": "Python Workshop Facilitator",
-    "description": "Ran a beginner-friendly Python workshop for a local student org, covering the basics in one afternoon.",
-    "href": "#"
-  },
-  {
-    "title": "Open Source Contributions",
-    "description": "Small fixes and docs contributions to a handful of tools I use daily.",
-    "href": "#"
-  },
-  {
-    "title": "Reading List",
-    "description": "A running, occasionally-updated list of the books that changed how I think about software."
+    "title": "President, The Sandbox",
+    "subtitle": "Programmer’s Guild, CICS – Mabini Student Council",
+    "description": "I lead The Sandbox, the official programmer’s guild of the CICS – Mabini Student Council at Batangas State University. Like its namesake, a safe environment for testing code, the guild gives student developers a place to experiment, break things, and improve together.",
+    "href": "https://sandbox-sepia-gamma.vercel.app/"
   }
 ]

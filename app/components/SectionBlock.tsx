@@ -44,7 +44,7 @@ export default function SectionBlock({
           </Link>
         )}
       </div>
-      <div className={`${contentClassName} space-y-5`}>{children}</div>
+      <div className={`${contentClassName} space-y-6`}>{children}</div>
     </section>
   );
 }

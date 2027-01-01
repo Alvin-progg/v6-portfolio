@@ -2,6 +2,8 @@ import Link from "next/link";
 
 type ListItemProps = {
   title: string;
+  /** Optional dim line under the title, e.g. company or organization. */
+  subtitle?: string;
   description?: string;
   /** If set, the title becomes a link. */
   href?: string;
@@ -13,6 +15,7 @@ type ListItemProps = {
 // No card, border, or shadow; emphasis comes only from color + weight.
 export default function ListItem({
   title,
+  subtitle,
   description,
   href,
   meta,
@@ -31,6 +34,7 @@ export default function ListItem({
         <h3 className="font-medium text-fg">{titleNode}</h3>
         {meta && <span className="shrink-0 text-sm text-dim">{meta}</span>}
       </div>
+      {subtitle && <p className="text-sm text-dim">{subtitle}</p>}
       {description && (
         <p className="mt-1 text-muted">{description}</p>
       )}

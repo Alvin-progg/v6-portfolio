@@ -1,14 +1,18 @@
 [
   {
-    "title": "CivicHack 2025",
-    "description": "Placed second building a queueing and slot-booking tool for local government offices, shipped in 36 hours."
+    "title": "NextGen Agri Hackathon, UP Los Baños",
+    "description": "Won Best Enterprise Development Innovation and placed in the top 10 with SAGANA, an AI mobile app that helps farmer cooperatives find buyers before harvest."
   },
   {
-    "title": "OpenPort Hackathon",
-    "description": "Built a browser extension that flags dark patterns on checkout pages, with a small team of three."
+    "title": "Cryptita Plays Builder Showcase",
+    "description": "Won the Blockchain4Youth Innovation Award and placed in the top 10 with SolarLink, a prototype for sharing extra solar energy as community credits."
   },
   {
-    "title": "Campus Hack Night",
-    "description": "A recurring monthly hackathon I helped organize for students to ship a small project in one evening."
+    "title": "First Mayoral Naga Hackathon 2026",
+    "description": "Placed in the top 5 with NagaCare, a community health platform with barangay maps for LGUs and an AI assistant for residents."
+  },
+  {
+    "title": "Blockchain Campus Conference 2026 Hackathon",
+    "description": "Placed in the top 10 with CampusCred, a system for issuing and verifying academic credentials on BNB Smart Chain."
   }
 ]

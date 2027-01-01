@@ -108,7 +108,7 @@ export default async function BlogPostPage({
             return (
               <ListTag
                 key={i}
-                className={`flex flex-col gap-1 pl-5 text-muted ${
+                className={`flex flex-col gap-2 pl-5 text-muted ${
                   block.style === "ordered" ? "list-decimal" : "list-disc"
                 }`}
               >
