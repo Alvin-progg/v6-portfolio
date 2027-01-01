@@ -13,7 +13,8 @@ export default function Header() {
         </div>
       </div>
       <a
-        href="#"
+        href="/resume/resume.pdf"
+        download="Alvin-Aloya-Resume.pdf"
         className="tap-target group inline-flex items-center gap-1 text-sm text-dim transition-colors hover:text-muted"
       >
         resume
