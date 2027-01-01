@@ -91,7 +91,7 @@ Deploy on [Vercel](https://vercel.com). Set the environment variables above in t
 - [x] FloatingDock + theme toggle
 - [x] Playground widgets, Spotify API route, GitHub widget
 - [ ] Replace placeholder misc `href: "#"` links with real URLs
-- [ ] Review testimonial and hackathon content (appears to be placeholder)
+- [ ] Review hackathon content (appears to be placeholder)
 - [ ] Add real blog cover images (`/images/blog/*` referenced in `blog-post.json`, but not present in `public/`)
 - [ ] Refresh stale docs (`CLAUDE.md`, `app/fonts/README.md`)
 - [ ] Add tests and CI
