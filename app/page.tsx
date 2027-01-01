@@ -29,7 +29,7 @@ export default function Home() {
           <Header />
           <Intro />
           <Blog posts={blog} limit={3} />
-          <Projects projects={projects} />
+          <Projects projects={projects} limit={3} />
           <Experience roles={experience} />
           <Testimonials quotes={testimonials} />
           <Hackathons events={hackathons} />

@@ -4,8 +4,9 @@ Personal portfolio of Alvin Aloya — a single-column, warm-dark site built with
 
 ## Features
 
-- **Home (`/`)** — Header, Intro, latest 3 blog posts, Projects, Experience, Testimonials, Hackathons, Misc, and Contact (email with copy button + social links), all in one 512px centered column.
+- **Home (`/`)** — Header, Intro, latest 3 blog posts, first 3 projects, Experience, Testimonials, Hackathons, Misc, and Contact (email with copy button + social links), all in one 512px centered column.
 - **Blog (`/blog`, `/blog/[slug]`)** — index and statically generated post pages driven by JSON.
+- **Projects (`/projects`, `/projects/[slug]`)** — index and statically generated detail pages driven by `app/data/projects.json`.
 - **FloatingDock** — fixed bottom nav plus an animated light/dark theme toggle (persisted in `localStorage`).
 - **Playground panel** — fixed panel on wide screens (`xl`) showing Spotify now-playing, GitHub contributions, a Shootaround mini-game, and a Gacha widget.
 - **Extras** — ASCII avatar, animated cloudy background, reduced-motion support.
@@ -60,6 +61,7 @@ app/
   globals.css               design tokens + base styles + light theme
   api/spotify/now-playing/  Spotify now-playing route handler
   blog/                     blog index and [slug] post pages
+  projects/                 projects index and [slug] detail pages
   components/               layout primitives + Header/Intro + FloatingDock
     sections/               content sections (Blog, Projects, Experience, ...)
     playground/             Spotify, GitHub, Shootaround, Gacha widgets
@@ -88,7 +90,7 @@ Deploy on [Vercel](https://vercel.com). Set the environment variables above in t
 - [x] Blog index + post pages
 - [x] FloatingDock + theme toggle
 - [x] Playground widgets, Spotify API route, GitHub widget
-- [ ] Replace placeholder project/misc `href: "#"` links with real URLs
+- [ ] Replace placeholder misc `href: "#"` links with real URLs
 - [ ] Review testimonial and hackathon content (appears to be placeholder)
 - [ ] Add real blog cover images (`/images/blog/*` referenced in `blog-post.json`, but not present in `public/`)
 - [ ] Refresh stale docs (`CLAUDE.md`, `app/fonts/README.md`)

@@ -1,16 +1,504 @@
 [
   {
-    "title": "Fieldnotes",
-    "description": "A lightweight journaling app for engineers to log decisions and incidents as they happen, not after.",
-    "href": "#"
+    "slug": "i-leads",
+    "title": "I-LEADS",
+    "description": "Learner assessment system that replaces Excel scoresheets for teachers at public elementary schools.",
+    "overview": [
+      "A web app for recording, scoring and reporting learner assessments, built for a school head’s DepEd action research. Teachers enter raw task scores, and the system works out reading and numeracy levels, class records and school summaries.",
+      "It began with one multigrade school and was extended to support three. Teachers are already using it while the study is in its validation phase."
+    ],
+    "features": [
+      "Score entry for CRLA, RMA, Phil-IRI and term exams in a spreadsheet-style grid.",
+      "Automatic reading levels, proficiency levels and reading profiles from the official cut-offs.",
+      "Class records and school summaries generated from per-learner scores.",
+      "Excel report exports for CRLA, RMA, Phil-IRI and exam MPS.",
+      "Learner profiles that bring every assessment together in one place.",
+      "Project TALA monthly reading intervention tracker.",
+      "School head dashboard for managing teachers and grade assignments.",
+      "Interactive guided tour and help page for first-time users."
+    ],
+    "highlights": [
+      "Rows save automatically and retry when the connection drops. Unsaved entries stay on the device, so weak signal does not lose work.",
+      "Scoring cut-offs are stored as database rules, so one scoring engine handles different grades and instruments.",
+      "Row-level security keeps each school’s data separate, and the scoring logic has 10 unit test files."
+    ],
+    "builtWith": [
+      {
+        "group": "Frontend",
+        "items": [
+          "Next.js 16",
+          "React 19",
+          "TypeScript",
+          "Tailwind CSS 4",
+          "Base UI",
+          "Zustand",
+          "Recharts",
+          "React Joyride"
+        ]
+      },
+      {
+        "group": "Backend & infrastructure",
+        "items": [
+          "Supabase (Postgres, Auth, row-level security)",
+          "Next.js Server Actions"
+        ]
+      },
+      {
+        "group": "Documents",
+        "items": [
+          "ExcelJS"
+        ]
+      },
+      {
+        "group": "Testing",
+        "items": [
+          "Node.js test runner"
+        ]
+      }
+    ]
   },
   {
-    "title": "Driftboard",
-    "description": "A kanban board that automatically ages and resurfaces stale cards instead of letting them rot silently.",
-    "href": "#"
+    "slug": "camiconnect",
+    "title": "CamiConnect",
+    "type": "School project (mini capstone)",
+    "description": "AI hospital assistant that answers questions and books appointments through chat.",
+    "overview": [
+      "A capstone system for a hospital in Batangas that moves inquiries and appointment booking into one chat. Patients describe what they need, and Cami, the assistant, suggests a specialty, shows available doctors and completes the booking.",
+      "Front desk staff, doctors and administrators each work from their own dashboard. I was the full-stack developer."
+    ],
+    "features": [
+      "Chat booking from described concern to specialty, doctor, time slot and confirmation.",
+      "Hospital questions answered from a managed knowledge base, with sources shown.",
+      "QR payment with receipt upload and front desk verification.",
+      "PWD and HMO benefit submission, with staff review.",
+      "Front desk tools for requests, rescheduling, walk-in booking and the daily schedule.",
+      "Doctor views for schedule, availability and statistics.",
+      "Admin management of doctors, services, schedules, users and the knowledge base.",
+      "Analytics with short written interpretations, CSV export and an audit log."
+    ],
+    "highlights": [
+      "The AI only suggests a specialty. Fixed rules make the final choice, and only from specialties with an active doctor.",
+      "Urgent symptoms trigger an emergency notice through a server-side check that does not depend on the AI. Cami never gives a diagnosis.",
+      "2,287 automated tests passed in the November 2026 QA run, backed by a separate evaluation set for specialty routing."
+    ],
+    "builtWith": [
+      {
+        "group": "Frontend",
+        "items": [
+          "Next.js 16",
+          "React 19",
+          "TypeScript",
+          "Tailwind CSS 4",
+          "Base UI",
+          "Motion",
+          "Recharts"
+        ]
+      },
+      {
+        "group": "Backend & infrastructure",
+        "items": [
+          "Next.js API routes",
+          "Supabase (Postgres, Auth, Storage)",
+          "pg_cron",
+          "Zod"
+        ]
+      },
+      {
+        "group": "AI",
+        "items": [
+          "Groq",
+          "Gemini embeddings",
+          "pgvector"
+        ]
+      },
+      {
+        "group": "Integrations",
+        "items": [
+          "Nodemailer (SMTP)"
+        ]
+      },
+      {
+        "group": "Testing",
+        "items": [
+          "Vitest",
+          "Testing Library"
+        ]
+      }
+    ]
   },
   {
-    "title": "Warmlight",
-    "description": "An experiment in generating accessible dark-mode color palettes from a single warm base color."
+    "slug": "nagacare",
+    "title": "NagaCare",
+    "awards": [
+      "Top 5, First Mayoral Naga Hackathon 2026"
+    ],
+    "description": "Community health platform with barangay maps for LGUs and an AI assistant for residents.",
+    "overview": [
+      "A health information system that brings scattered barangay records into one platform. City staff and health workers use a web dashboard with maps, while residents use a mobile app led by Aramon AI, a chat assistant.",
+      "Residents can ask a health question, find a nearby facility or book an appointment in plain language. Built as a team; I worked mainly on Aramon AI, with contributions to the web dashboard."
+    ],
+    "features": [
+      "Interactive barangay map color-coded by vaccination coverage.",
+      "Dashboards for vaccination, maternal health and senior citizen assistance.",
+      "Aramon AI chat for health questions, facility search and appointment booking.",
+      "Facility suggestions based on the service needed and the resident’s GPS location.",
+      "PhilHealth Konsulta (YAKAP) applications, from the resident’s form to staff approval.",
+      "Personal health QR code that health workers can scan to open a resident’s record.",
+      "Medicine inventory with low-stock and expiry tracking per barangay.",
+      "Announcements, pregnancy profiling and barangay profiling."
+    ],
+    "highlights": [
+      "Aramon AI turns a chat message into an action, such as booking, cancelling or opening a form, instead of only replying with text.",
+      "Three access levels (admin, barangay health officer and health worker) limit staff to their own barangay’s data.",
+      "Residents can chat in English, Tagalog or Bicolano."
+    ],
+    "builtWith": [
+      {
+        "group": "Mobile app",
+        "items": [
+          "React Native",
+          "Expo",
+          "TypeScript",
+          "NativeWind",
+          "React Navigation"
+        ]
+      },
+      {
+        "group": "Web dashboard",
+        "items": [
+          "Next.js 16",
+          "React 19",
+          "TypeScript",
+          "Tailwind CSS 4",
+          "Radix UI",
+          "Recharts"
+        ]
+      },
+      {
+        "group": "Backend & infrastructure",
+        "items": [
+          "Supabase (Postgres)",
+          "Next.js API routes",
+          "Zod"
+        ]
+      },
+      {
+        "group": "AI",
+        "items": [
+          "Groq",
+          "Llama 3.3 70B"
+        ]
+      },
+      {
+        "group": "Maps & scanning",
+        "items": [
+          "Leaflet",
+          "Expo Location",
+          "html5-qrcode"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "campuscred",
+    "title": "CampusCred",
+    "awards": [
+      "Top 10, Blockchain Campus Conference 2026 Hackathon"
+    ],
+    "description": "Academic credentials on BNB Smart Chain that anyone can verify in seconds.",
+    "overview": [
+      "A credential system that lets a school registrar issue academic documents and lets anyone check whether they are genuine. Each document’s fingerprint is recorded on BNB Smart Chain testnet, so a changed or revoked file is caught at once.",
+      "Built by Team Conexus from Batangas State University. I handled the smart contract, the backend, and the issuer and admin tools."
+    ],
+    "features": [
+      "Credential issuing with a MetaMask wallet, one at a time or in batches of up to 50.",
+      "Public verification by file upload, link or QR code.",
+      "Revocation with a recorded reason, shown on the next check.",
+      "Student page for viewing credentials and controlling their visibility.",
+      "Issuer dashboard with credential history and details.",
+      "Admin page for approving issuers, pausing the contract and viewing statistics."
+    ],
+    "highlights": [
+      "No personal data goes on chain. The contract stores only a document hash and a salted student reference.",
+      "Files are hashed on the verifier’s own device, so checking a document never uploads it.",
+      "The contract is deployed and verified on BSC Testnet, with 29 contract tests covering its rules."
+    ],
+    "builtWith": [
+      {
+        "group": "Frontend",
+        "items": [
+          "Next.js 16",
+          "React 19",
+          "TypeScript",
+          "Tailwind CSS 4",
+          "shadcn/ui",
+          "GSAP"
+        ]
+      },
+      {
+        "group": "Backend & infrastructure",
+        "items": [
+          "Supabase (Postgres, Auth, Storage)",
+          "Next.js API routes",
+          "Bun"
+        ]
+      },
+      {
+        "group": "Blockchain",
+        "items": [
+          "Solidity",
+          "Hardhat",
+          "OpenZeppelin",
+          "ethers.js",
+          "BNB Smart Chain Testnet",
+          "MetaMask"
+        ]
+      },
+      {
+        "group": "QR",
+        "items": [
+          "qrcode",
+          "html5-qrcode"
+        ]
+      },
+      {
+        "group": "Testing",
+        "items": [
+          "Bun test",
+          "Hardhat"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "sagana",
+    "title": "SAGANA",
+    "awards": [
+      "Best Enterprise Development Innovation, NextGen Agri Hackathon at UP Los Baños",
+      "Top 10, NextGen Agri Hackathon at UP Los Baños"
+    ],
+    "description": "AI mobile app that helps farmer cooperatives find buyers before harvest.",
+    "overview": [
+      "SAGANA (Smart Agricultural Gateway for Accessible Networks and Allocation) is a hackathon prototype for Filipino smallholder farmers. Good produce often goes to waste because farmers start looking for buyers only after harvest.",
+      "A cooperative enters its crop, quantity, location and expected harvest date. The app then weighs weather, price and demand signals to suggest when to harvest, what price is fair and which buyers to approach."
+    ],
+    "features": [
+      "Simple mobile form for registering an expected harvest.",
+      "Buyer matching by crop, quantity, timing and location.",
+      "Demand outlook showing which produce is likely to sell.",
+      "Suggested price range based on available market prices.",
+      "Harvest timing advice based on weather risk.",
+      "Delivery suggestions that group nearby buyers into one trip."
+    ],
+    "highlights": [
+      "Cooperatives and LGUs can enter data for their members, so farmers without a smartphone or internet can still benefit.",
+      "Each recommendation shows the main reasons behind it, and the cooperative makes the final decision.",
+      "The prototype uses curated sample data where live data is not available, and labels it clearly."
+    ],
+    "builtWith": [
+      {
+        "group": "Mobile app",
+        "items": [
+          "Flutter",
+          "Dart"
+        ]
+      },
+      {
+        "group": "AI",
+        "items": [
+          "GPT-OSS 120B"
+        ]
+      },
+      {
+        "group": "Design & collaboration",
+        "items": [
+          "Figma",
+          "GitHub"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "municipal-budget-monitoring",
+    "title": "Municipal Budget Monitoring System",
+    "description": "Budget tracking with anomaly alerts for a municipal government office. Client details are confidential.",
+    "overview": [
+      "A web-based system that replaces spreadsheets and printed records for tracking appropriations, allotments and obligations. It checks each new obligation against a set of rules and flags unusual ones for staff to review.",
+      "It is designed to run on the office’s own network, so daily work and login continue without internet."
+    ],
+    "features": [
+      "Records and monitoring across three separate fund types.",
+      "Alerts for overspent allotments, duplicates, spending spikes, delayed liquidation, missing attachments and amounts just under approval limits.",
+      "Alert review as valid, false positive or needing further verification.",
+      "Plain-language AI explanation of any alert, on request.",
+      "Reports with Excel export, document views and archives.",
+      "User accounts, module permissions and an audit trail.",
+      "Configurable thresholds and fiscal settings.",
+      "Backup and restore from the admin panel."
+    ],
+    "highlights": [
+      "Six detection rules run inside the database, so alerts work offline. Only the AI explanation needs internet.",
+      "A person decides every alert; the AI explains but never judges.",
+      "Two-factor login, idle timeout and AES-GCM encrypted backups protect financial records."
+    ],
+    "builtWith": [
+      {
+        "group": "Frontend",
+        "items": [
+          "Next.js 16",
+          "React 19",
+          "TypeScript",
+          "Tailwind CSS 4",
+          "Recharts"
+        ]
+      },
+      {
+        "group": "Backend & infrastructure",
+        "items": [
+          "Self-hosted Supabase (Postgres, GoTrue, PostgREST)",
+          "Docker"
+        ]
+      },
+      {
+        "group": "AI",
+        "items": [
+          "Groq",
+          "Llama 3.3 70B"
+        ]
+      },
+      {
+        "group": "Documents",
+        "items": [
+          "ExcelJS"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "solarlink",
+    "title": "SolarLink",
+    "awards": [
+      "Blockchain4Youth Innovation Award"
+    ],
+    "description": "Interactive prototype for sharing extra solar energy as community credits.",
+    "overview": [
+      "A working simulation of a marketplace where homes with solar panels turn extra energy into credits for their community. Neighbors, schools, barangays and small businesses can then buy those credits.",
+      "The prototype demonstrates the full experience using sample data. Its AI forecasts and blockchain ledger are simulated while the project is in its validation phase. Built as a team."
+    ],
+    "features": [
+      "Energy dashboard showing production, consumption and credit balance.",
+      "Marketplace for browsing and buying community credits.",
+      "Simulated demand forecast with peak hours and suggested reservations.",
+      "Ledger view and smart contract status for each exchange.",
+      "Transaction history and credit transfers.",
+      "Separate profiles for households, schools, barangays and businesses."
+    ],
+    "highlights": [
+      "Credits are pooled by the community, unlike net metering, which benefits only the panel owner.",
+      "The mobile flow covers onboarding, generating credits, buying and confirmation.",
+      "I worked on demand forecasting, the ledger, the multi-user community model and the mobile pages."
+    ],
+    "builtWith": [
+      {
+        "group": "Frontend",
+        "items": [
+          "SvelteKit",
+          "Svelte 5",
+          "TypeScript",
+          "Tailwind CSS 4",
+          "Lucide"
+        ]
+      },
+      {
+        "group": "Infrastructure",
+        "items": [
+          "Vercel adapter",
+          "Vite"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "spartanova",
+    "title": "SPARTANOVA",
+    "type": "School project",
+    "description": "Student engagement platform that turns university values into quizzes, scenarios and pledges.",
+    "overview": [
+      "A digital advocacy platform about Batangas State University’s Red Spartan core values, vision and mission. Students learn through short reads and activities, then make a public commitment.",
+      "They can take part without an account, while the campaign team manages content and tracks engagement from an admin panel."
+    ],
+    "features": [
+      "Searchable posters, infographics and downloadable guides.",
+      "Learning Center with articles and reading progress.",
+      "Quizzes that explain every answer.",
+      "Real-life scenarios that connect each choice to a core value.",
+      "Commitment Wall with moderated student pledges.",
+      "Public impact page with overall participation numbers.",
+      "Admin tools for content, pledges, analytics and users."
+    ],
+    "highlights": [
+      "Students stay anonymous. Activity is linked to a random device cookie, not a name or student number.",
+      "Quiz answers are checked on the server, so correct answers are not exposed early.",
+      "Admin invites are limited to university email addresses, and admin actions are logged."
+    ],
+    "builtWith": [
+      {
+        "group": "Frontend",
+        "items": [
+          "Next.js 16",
+          "React 19",
+          "TypeScript",
+          "Tailwind CSS 4",
+          "shadcn/ui",
+          "Motion",
+          "Aceternity UI",
+          "React Bits",
+          "Recharts"
+        ]
+      },
+      {
+        "group": "Backend & infrastructure",
+        "items": [
+          "Supabase (Postgres, Auth, Storage, row-level security)",
+          "Next.js Server Actions"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "telecom-churn-analysis",
+    "title": "Telecom Churn Analysis",
+    "type": "School project",
+    "description": "Analysis of 100,000 telecom customers to explain and predict who leaves.",
+    "overview": [
+      "A diagnostic and predictive study of customer churn using the Cell2Cell dataset, with 100,000 customers and 100 columns. It finds what drives customers to leave and presents the results in an interactive dashboard.",
+      "Handset age and price came out as the strongest drivers, ahead of usage, service quality and plan price."
+    ],
+    "features": [
+      "Segment analysis comparing churn across customer groups.",
+      "Predictive model that estimates churn risk.",
+      "Driver analysis covering handset, usage, service and price factors.",
+      "Recommendations page based on the findings."
+    ],
+    "highlights": [
+      "Handset age and price together account for a 23-point swing in churn.",
+      "The gradient boosting model reached an AUC of 0.692.",
+      "Confound checks showed that network quality and support contacts mostly reflect how much a customer uses the service."
+    ],
+    "builtWith": [
+      {
+        "group": "Analysis",
+        "items": [
+          "Gradient boosting",
+          "Cell2Cell dataset"
+        ]
+      },
+      {
+        "group": "Visualization",
+        "items": [
+          "Data Studio"
+        ]
+      }
+    ]
   }
 ]

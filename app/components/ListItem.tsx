@@ -28,7 +28,7 @@ export default function ListItem({
   return (
     <div>
       <div className="flex items-baseline justify-between gap-4">
-        <h3 className="font-semibold text-fg">{titleNode}</h3>
+        <h3 className="font-medium text-fg">{titleNode}</h3>
         {meta && <span className="shrink-0 text-sm text-dim">{meta}</span>}
       </div>
       {description && (

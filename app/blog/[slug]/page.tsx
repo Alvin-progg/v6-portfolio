@@ -59,7 +59,7 @@ export default async function BlogPostPage({
         </Link>
 
         <header className="flex flex-col gap-3">
-          <h1 className="text-[1.6rem] font-semibold leading-tight text-fg">
+          <h1 className="text-2xl font-semibold leading-tight text-fg">
             {post.title}
           </h1>
           <p className="text-muted">{post.subtitle}</p>

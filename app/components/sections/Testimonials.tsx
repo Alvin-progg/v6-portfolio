@@ -12,7 +12,7 @@ export default function Testimonials({ quotes }: { quotes: Quote[] }) {
       {quotes.map((item) => (
         <div key={item.name}>
           <p>
-            <span className="font-semibold text-fg">{item.name}</span>{" "}
+            <span className="font-medium text-fg">{item.name}</span>{" "}
             <span className="text-muted">{item.role}</span>
           </p>
           <p className="mt-1 text-muted">&ldquo;{item.quote}&rdquo;</p>

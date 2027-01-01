@@ -38,7 +38,7 @@ export default function Blog({
           const content = (
             <>
               <div className="min-w-0">
-                <h3 className="font-semibold text-fg transition-colors group-hover:text-muted">
+                <h3 className="font-medium text-fg transition-colors group-hover:text-muted">
                   {post.title}
                 </h3>
                 <p className="mt-1 text-muted">{post.summary}</p>

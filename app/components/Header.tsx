@@ -6,15 +6,15 @@ export default function Header() {
       <div className="flex items-center gap-3">
         <AsciiAvatar />
         <div>
-          <h1 className="text-[1.18rem] font-semibold leading-tight text-fg">
+          <h1 className="text-xl font-semibold leading-tight text-fg">
             Alvin Aloya
           </h1>
-          <p className="text-[0.9rem] text-dim">Software Engineer</p>
+          <p className="text-sm text-dim">Software Engineer</p>
         </div>
       </div>
       <a
         href="#"
-        className="group inline-flex items-center gap-1 text-[0.9rem] text-dim transition-colors hover:text-muted"
+        className="group inline-flex items-center gap-1 text-sm text-dim transition-colors hover:text-muted"
       >
         resume
         <svg
