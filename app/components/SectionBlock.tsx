@@ -2,6 +2,8 @@ import type { ReactNode } from "react";
 import Link from "next/link";
 
 type SectionBlockProps = {
+  /** Anchor target for FloatingDock. */
+  id?: string;
   /** Lowercase section label, e.g. "projects" (kept lowercase by design). */
   label: string;
   /** Optional right-aligned "view all" link target. */
@@ -14,6 +16,7 @@ type SectionBlockProps = {
 };
 
 export default function SectionBlock({
+  id,
   label,
   viewAllHref,
   backHref,
@@ -21,14 +24,14 @@ export default function SectionBlock({
   children,
 }: SectionBlockProps) {
   return (
-    <section className="mt-16">
+    <section id={id} className="mt-16 scroll-mt-16">
       <div className="flex items-baseline justify-between">
         <div className="flex items-center gap-4">
           {backHref && (
             <Link
               href={backHref}
               aria-label="Back"
-              className="-ml-1.5 flex h-8 w-8 items-center justify-center rounded-full text-lg leading-none text-dim transition-colors hover:bg-fg/10 hover:text-fg"
+              className="tap-target -ml-1.5 flex h-8 w-8 items-center justify-center rounded-full text-lg leading-none text-dim transition-colors hover:bg-fg/10 hover:text-fg"
             >
               ←
             </Link>
@@ -38,7 +41,7 @@ export default function SectionBlock({
         {viewAllHref && (
           <Link
             href={viewAllHref}
-            className="text-sm text-muted transition-colors hover:text-fg"
+            className="tap-target text-sm text-muted transition-colors hover:text-fg"
           >
             view all
           </Link>

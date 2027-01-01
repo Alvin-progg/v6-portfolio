@@ -59,7 +59,7 @@ export default async function ProjectPage({
       <article>
         <Link
           href="/#projects"
-          className="text-sm text-dim transition-colors hover:text-fg"
+          className="tap-target text-sm text-dim transition-colors hover:text-fg"
         >
           ← projects
         </Link>

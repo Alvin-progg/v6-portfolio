@@ -8,7 +8,7 @@ type HackathonEvent = {
 
 export default function Hackathons({ events }: { events: HackathonEvent[] }) {
   return (
-    <SectionBlock label="hackathons">
+    <SectionBlock id="hackathons" label="hackathons">
       {events.map((event) => (
         <ListItem
           key={event.title}

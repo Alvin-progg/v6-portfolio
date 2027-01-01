@@ -33,6 +33,10 @@
   --text-dim: #51687d;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
   background: var(--bg);
   color: var(--text);
@@ -57,6 +61,29 @@ body {
     line-height: 1.6;
     text-wrap: pretty;
   }
+}
+
+/* Grows a small control's touch area to 44px without changing how it looks. */
+@utility tap-target {
+  @media (pointer: coarse) {
+    position: relative;
+
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: max(100%, 44px);
+      height: max(100%, 44px);
+      transform: translate(-50%, -50%);
+    }
+  }
+}
+
+/* Hold the page still behind an open modal, without a scrollbar jump. */
+:root:has(dialog:modal) {
+  overflow: hidden;
+  scrollbar-gutter: stable;
 }
 
 /* Calm by default: honor reduced-motion. */

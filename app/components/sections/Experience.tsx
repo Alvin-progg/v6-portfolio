@@ -10,7 +10,7 @@ type Role = {
 
 export default function Experience({ roles }: { roles: Role[] }) {
   return (
-    <SectionBlock label="experience">
+    <SectionBlock id="experience" label="experience">
       {roles.map((role) => (
         <ListItem
           key={`${role.title}-${role.company}`}

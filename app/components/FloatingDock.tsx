@@ -8,25 +8,47 @@ type DockItem = {
   icon: ReactNode;
 };
 
+// Same order as the page; currentHref relies on it.
 const items: DockItem[] = [
   {
     label: "home",
-    href: "#",
-    icon: (
-      <path d="M3 9.5 10 4l7 5.5V16a1 1 0 0 1-1 1h-3.5v-4.5h-5V17H4a1 1 0 0 1-1-1V9.5Z" />
-    ),
+    href: "#top",
+    icon: <path d="M3 9.5 10 4l7 5.5V16a1 1 0 0 1-1 1h-3.5v-4.5h-5V17H4a1 1 0 0 1-1-1V9.5Z" />,
   },
   {
-    label: "code",
-    href: "#",
+    label: "blog",
+    href: "#blog",
+    icon: <path d="M5 3h7l3.5 3.5V16a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM7 9h6M7 12h6" />,
+  },
+  {
+    label: "projects",
+    href: "#projects",
     icon: <path d="M7 6 2 10l5 4M13 6l5 4-5 4M11 4 9 16" />,
   },
   {
-    label: "archive",
-    href: "#",
-    icon: (
-      <path d="M3 5h14v3H3V5Zm1 3h12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V8Zm4 3h4" />
-    ),
+    label: "experience",
+    href: "#experience",
+    icon: <path d="M4 7h12a1 1 0 0 1 1 1v7a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1ZM7.5 7V5a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v2M3 11h14" />,
+  },
+  {
+    label: "testimonials",
+    href: "#testimonials",
+    icon: <path d="M4 4h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1h-5l-4 3v-3H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1ZM7 8h6M7 11h4" />,
+  },
+  {
+    label: "hackathons",
+    href: "#hackathons",
+    icon: <path d="M6.5 3.5h7V9a3.5 3.5 0 0 1-7 0V3.5ZM6.5 5H4v1.5A2.5 2.5 0 0 0 6.5 9M13.5 5H16v1.5A2.5 2.5 0 0 1 13.5 9M10 12.5V16M7 16.5h6" />,
+  },
+  {
+    label: "misc",
+    href: "#misc",
+    icon: <path d="M3 5h14v3H3V5Zm1 3h12v7a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V8Zm4 3h4" />,
+  },
+  {
+    label: "say hi",
+    href: "#contact",
+    icon: <path d="M4 5h12a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1ZM3.5 6l6.5 5 6.5-5" />,
   },
 ];
 
@@ -199,6 +221,11 @@ function ThemeToggle() {
     wrapper.style.clipPath = `url(#${CLIP_ID})`;
     document.body.appendChild(clipSvg);
     document.body.appendChild(wrapper);
+    // Clones lose their scroll offset; only the dock's icon row scrolls sideways.
+    wrapper.querySelector('nav[aria-label="sections"]')?.scrollTo({
+      left: button.parentElement?.querySelector("nav")?.scrollLeft,
+      behavior: "instant",
+    });
 
     applyTheme(next);
 
@@ -256,7 +283,7 @@ function ThemeToggle() {
       onClick={onClick}
       aria-label={label}
       title={label}
-      className="rounded-full p-2 text-dim transition-colors hover:text-fg"
+      className="shrink-0 rounded-full p-[13px] text-dim transition-colors hover:text-fg xl:p-2"
     >
       <svg
         width="18"
@@ -279,30 +306,103 @@ function ThemeToggle() {
   );
 }
 
+// The last section whose top has passed a line near the top of the screen.
+function currentHref() {
+  const sections = items.slice(1).map(({ href }) => ({
+    href,
+    top: document.getElementById(href.slice(1))?.getBoundingClientRect().top ?? Infinity,
+  }));
+  // At the page end, short sections can't reach the line: prefer the one just clicked.
+  if (scrollY > 0 && innerHeight + scrollY >= document.documentElement.scrollHeight - 2) {
+    const clicked = sections.find(({ href, top }) => href === location.hash && top >= 0);
+    return clicked?.href ?? items[items.length - 1].href;
+  }
+  // Capped at 200px so tall screens don't count a section below the intro as current.
+  const line = Math.min(innerHeight * 0.4, 200);
+  return sections.findLast(({ top }) => top <= line)?.href ?? "#top";
+}
+
 export default function FloatingDock() {
+  const [current, setCurrent] = useState("#top");
+  const navRef = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    const sync = () => setCurrent(currentHref());
+    sync();
+    window.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+    window.addEventListener("hashchange", sync);
+    return () => {
+      window.removeEventListener("scroll", sync);
+      window.removeEventListener("resize", sync);
+      window.removeEventListener("hashchange", sync);
+    };
+  }, []);
+
+  // On phones the icons scroll sideways; keep the current one in view.
+  useEffect(() => {
+    const nav = navRef.current;
+    const link = nav?.querySelector<HTMLElement>("[aria-current]");
+    if (!nav || !link) return;
+    nav.scrollTo({
+      left: link.offsetLeft - (nav.clientWidth - link.offsetWidth) / 2,
+    });
+  }, [current]);
+
   return (
-    <div className="fixed bottom-6 left-1/2 flex -translate-x-1/2 items-center gap-1 rounded-full border border-dim/20 bg-bg/70 px-3 py-2 backdrop-blur-md">
-      {items.map((item) => (
-        <a
-          key={item.label}
-          href={item.href}
-          aria-label={item.label}
-          className="rounded-full p-2 text-dim transition-colors hover:text-fg"
+    <div className="fixed bottom-6 left-1/2 flex w-max max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-1 rounded-full border border-dim/20 bg-bg/70 px-2 py-1 backdrop-blur-md xl:px-3 xl:py-2">
+      {/* Opens PlaygroundPanel; wide screens reveal it on hover instead. */}
+      <button
+        type="button"
+        popoverTarget="playground"
+        aria-label="playground"
+        className="shrink-0 rounded-full p-[13px] text-dim transition-colors hover:text-fg xl:hidden"
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.5"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
         >
-          <svg
-            width="18"
-            height="18"
-            viewBox="0 0 20 20"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-            strokeLinejoin="round"
+          <path d="M6.5 5.5h7a4.5 4.5 0 0 1 4.4 3.6l.6 3.3a2 2 0 0 1-3.5 1.6l-1.5-1.8h-7L5 14a2 2 0 0 1-3.5-1.6l.6-3.3a4.5 4.5 0 0 1 4.4-3.6ZM6.5 7.5v3M5 9h3M12.5 9h.01M14.5 9h.01" />
+        </svg>
+      </button>
+      <span aria-hidden="true" className="mx-1 h-6 w-px shrink-0 bg-dim/50 xl:hidden" />
+      <nav
+        ref={navRef}
+        aria-label="sections"
+        className="relative flex min-w-0 items-center gap-1 overflow-x-auto overscroll-x-contain scroll-smooth [scrollbar-width:none]"
+      >
+        {items.map((item) => (
+          <a
+            key={item.label}
+            href={item.href}
+            aria-label={item.label}
+            title={item.label}
+            aria-current={item.href === current ? "location" : undefined}
+            className="shrink-0 rounded-full p-[13px] text-dim -outline-offset-2 transition-colors hover:text-fg aria-[current=location]:bg-fg/10 aria-[current=location]:text-fg xl:p-2"
           >
-            {item.icon}
-          </svg>
-        </a>
-      ))}
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              {item.icon}
+            </svg>
+          </a>
+        ))}
+      </nav>
+      <span aria-hidden="true" className="mx-1 h-6 w-px shrink-0 bg-dim/50 xl:hidden" />
       <ThemeToggle />
     </div>
   );

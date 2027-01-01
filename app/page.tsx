@@ -23,6 +23,7 @@ import contact from "@/app/data/contact.json";
 export default function Home() {
   return (
     <>
+      <DevNotice />
       <PlaygroundPanel githubWidget={<GithubWidget />} />
       <Column>
         <div className="flex flex-col gap-10">
@@ -38,7 +39,6 @@ export default function Home() {
         </div>
       </Column>
       <FloatingDock />
-      <DevNotice />
     </>
   );
 }

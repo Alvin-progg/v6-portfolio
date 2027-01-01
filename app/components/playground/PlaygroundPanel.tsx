@@ -41,18 +41,25 @@ export default function PlaygroundPanel({
 }) {
   return (
     <div
-      className="group fixed left-8 top-1/2 hidden w-72 -translate-y-1/2 xl:block"
+      className="group max-xl:contents xl:fixed xl:left-8 xl:top-1/2 xl:w-72 xl:-translate-y-1/2"
       style={PANEL_COLORS}
     >
-      <div className="-my-3 py-3">
+      <div className="-my-3 hidden py-3 xl:block">
         <div className="text-xs text-dim transition-colors group-hover:opacity-0">
           playground
         </div>
       </div>
 
-      <div className="absolute inset-x-0 top-1/2 hidden -translate-y-1/2 group-hover:block">
+      {/* Below xl a popover opened from FloatingDock; from xl up a hover panel. */}
+      <div
+        id="playground"
+        popover="auto"
+        role="group"
+        aria-label="playground"
+        className="inset-x-0 top-auto bottom-24 mx-auto my-0 hidden max-h-[calc(100dvh-7.5rem)] overflow-y-auto border-0 bg-transparent p-0 text-inherit open:block xl:absolute xl:top-1/2 xl:bottom-auto xl:m-0 xl:max-h-none xl:-translate-y-1/2 xl:overflow-visible xl:group-hover:block"
+      >
         <div
-          className="w-72 space-y-3 rounded-lg border border-dim/15 bg-bg/90 p-4 text-sm"
+          className="w-72 space-y-3 rounded-lg border border-dim/15 bg-bg p-4 xl:bg-bg/90 text-sm"
           style={{
             backgroundImage:
               "radial-gradient(color-mix(in srgb, var(--color-fg) 7%, transparent) 1px, transparent 1px)",

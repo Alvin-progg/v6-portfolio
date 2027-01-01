@@ -11,7 +11,7 @@ type MiscItem = {
 
 export default function Misc({ items }: { items: MiscItem[] }) {
   return (
-    <SectionBlock label="misc">
+    <SectionBlock id="misc" label="misc">
       {items.map((item) =>
         item.href ? (
           <Link key={item.title} href={item.href} className="group block">

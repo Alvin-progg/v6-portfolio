@@ -27,7 +27,7 @@ export default function GachaWidget() {
           type="button"
           onClick={roll}
           disabled={!hasCleanShot}
-          className="text-fg transition-colors hover:text-muted disabled:cursor-not-allowed disabled:text-dim/50 disabled:hover:text-dim/50"
+          className="tap-target text-fg transition-colors hover:text-muted disabled:cursor-not-allowed disabled:text-dim/50 disabled:hover:text-dim/50"
         >
           roll
         </button>

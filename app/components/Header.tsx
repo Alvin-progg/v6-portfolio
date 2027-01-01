@@ -14,7 +14,7 @@ export default function Header() {
       </div>
       <a
         href="#"
-        className="group inline-flex items-center gap-1 text-sm text-dim transition-colors hover:text-muted"
+        className="tap-target group inline-flex items-center gap-1 text-sm text-dim transition-colors hover:text-muted"
       >
         resume
         <svg

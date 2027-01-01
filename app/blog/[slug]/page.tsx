@@ -53,7 +53,7 @@ export default async function BlogPostPage({
       <article className="flex flex-col gap-8">
         <Link
           href="/#blog"
-          className="text-sm text-dim transition-colors hover:text-fg"
+          className="tap-target text-sm text-dim transition-colors hover:text-fg"
         >
           ← blog
         </Link>

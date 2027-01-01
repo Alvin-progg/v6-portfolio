@@ -10,7 +10,7 @@ export default function DevNotice() {
   return (
     <div
       role="status"
-      className="fixed right-6 top-6 z-50 flex max-w-[calc(100vw-3rem)] items-start gap-3 rounded-lg border border-dim/20 bg-bg/85 p-3 pr-2 text-sm backdrop-blur-md"
+      className="mx-6 mt-6 flex max-w-116 items-start gap-3 rounded-lg border border-dim/20 bg-bg/85 p-3 pr-2 text-sm backdrop-blur-md min-[512px]:mx-auto xl:fixed xl:right-6 xl:top-6 xl:z-50 xl:m-0 xl:max-w-xs"
     >
       <span
         aria-hidden="true"
@@ -23,7 +23,7 @@ export default function DevNotice() {
         type="button"
         onClick={() => setOpen(false)}
         aria-label="Dismiss notice"
-        className="shrink-0 rounded-full p-1 text-dim transition-colors hover:text-fg"
+        className="tap-target shrink-0 rounded-full p-1 text-dim transition-colors hover:text-fg"
       >
         <svg
           width="14"

@@ -20,7 +20,7 @@ export default function CopyButton({ value }: { value: string }) {
       type="button"
       onClick={handleCopy}
       aria-label="Copy email address"
-      className="text-dim transition-colors hover:text-muted"
+      className="tap-target text-dim transition-colors hover:text-muted"
     >
       {copied ? "copied" : "⧉"}
     </button>
